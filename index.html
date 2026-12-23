@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synaptic Knowledge Framework (CK) v5.5</title>
+  <title>연지 · Connecting Knowledge (CK)</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -205,7 +205,7 @@
     <div class="intro-card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <span class="badge badge-reward">🎯 오늘의 퀴즈카드 (Today's Quiz)</span>
-        <span style="color:var(--muted); font-size:0.8rem;">v5.5 · Intro 퀴즈 + localStorage 저장</span>
+        <span style="color:var(--muted); font-size:0.8rem;">연지 · Connecting Knowledge (CK)</span>
       </div>
       <div class="intro-triad" id="introTriad"></div>
       <p id="introHint" style="text-align:center; color:var(--muted); margin-bottom:14px; font-size:0.94rem;"></p>
@@ -221,8 +221,8 @@
   <header>
     <div class="brand">
       <div class="brand-dot"></div>
-      <h1>Synaptic Knowledge</h1>
-      <span>v5.5</span>
+      <h1>연지</h1>
+      <span>CK v5.6</span>
     </div>
     <div class="nav-controls">
       <div class="tab-group">
@@ -232,6 +232,7 @@
         <button class="tab-btn" data-view="global" onclick="switchView('global')">4. 전체 지도뷰</button>
         <button class="tab-btn" data-view="list" onclick="switchView('list')">5. 리스트뷰</button>
         <button class="tab-btn" data-view="domain" onclick="switchView('domain')">6. 도메인 리스트</button>
+        <button class="tab-btn" data-view="guide" onclick="switchView('guide')">ℹ️ 소개·사용법</button>
       </div>
       <select id="langSelect" onchange="setLang(this.value)" style="background:var(--surface); color:var(--text); border:1px solid var(--border); padding:6px 8px; border-radius:8px; font-size:0.8rem;">
         <option value="ko">🌐 KO</option>
@@ -403,6 +404,64 @@
           </thead>
           <tbody id="domainBody"></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- Guide / Concept & How-To View -->
+    <section class="view-section" id="view-guide">
+      <div class="card-panel" style="display:flex; flex-direction:column; gap:18px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+          <div>
+            <span class="badge badge-type">연지 (Yeonji) · Connecting Knowledge</span>
+            <h2 style="font-size:1.3rem; margin-top:6px;">서비스 컨셉 &amp; 간단한 사용법</h2>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-secondary" onclick="openIntro()">🎯 오늘의 퀴즈 보기</button>
+            <button class="btn-primary" onclick="switchView('quiz')">퀴즈로 시작하기 →</button>
+          </div>
+        </div>
+
+        <div class="story-box" style="margin-bottom:0;">
+          <strong>왜 ‘연지’인가요?</strong><br/>
+          <strong>연지</strong>는 <strong>연결지식(Connecting Knowledge, CK)</strong>의 줄임말입니다.
+          단편적인 정보 암기 대신 <strong>A — ★ M — B</strong> (출발 개념 — 브리지 — 도착 개념)의 삼자 연결로 지식의 맥락을 잇고,
+          아키텍처 관점에서는 <strong>Synaptic Knowledge Framework</strong>로 확장됩니다.
+        </div>
+
+        <div>
+          <h3 style="font-size:1rem; margin-bottom:10px;">🧭 핵심 메뉴 한눈에 보기</h3>
+          <table class="domain-table">
+            <thead>
+              <tr><th>메뉴</th><th>역할</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>오늘의 퀴즈카드 (Intro)</strong></td><td>정답을 가린 A—?—B 카드로 호기심을 먼저 자극한 뒤 스토리뷰로 연결합니다.</td></tr>
+              <tr><td><strong>1. 퀴즈뷰</strong></td><td>4지선다로 브리지 개념(M)을 맞혀 보는 학습 화면입니다.</td></tr>
+              <tr><td><strong>2. 스토리뷰</strong></td><td>연결 배경·출처·중의어 구분(지식 근거)을 읽고 좋아요/창고/댓글을 남깁니다.</td></tr>
+              <tr><td><strong>3. 지도뷰 / 4. 전체 지도뷰</strong></td><td>노드를 드래그해 핀(📌) 고정하고, 환승역(<code>+N ↗</code>)이나 캡슐을 눌러 노선을 확장합니다.</td></tr>
+              <tr><td><strong>5. 리스트뷰 / 6. 도메인 리스트</strong></td><td>인기순·최신순 정렬과 역이름(지식도메인)별 CK 연결 수 필터링을 제공합니다.</td></tr>
+              <tr><td><strong>🗄️ 창고 / 🏆 명예의 전당 / + CK 등록</strong></td><td>관심 CK 보관, 보상 검증 정책 토글, 중의어 검색 기반 새 CK 등록을 지원합니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3 style="font-size:1rem; margin-bottom:8px;">⚡ 3단계 간단 사용법</h3>
+          <div class="ck-list">
+            <div class="ck-item">
+              <div class="ck-item-title">1. 퀴즈로 먼저 궁금증 만들기</div>
+              <div class="ck-item-story">오늘의 퀴즈카드나 1번 퀴즈뷰에서 빈칸(<code>?</code>)을 추리해 보세요.</div>
+            </div>
+            <div class="ck-item">
+              <div class="ck-item-title">2. 스토리와 지도로 맥락 잇기</div>
+              <div class="ck-item-story">스토리뷰에서 근거를 확인한 뒤 지도뷰에서 환승역과 캡슐을 따라가며 확장합니다.</div>
+            </div>
+            <div class="ck-item">
+              <div class="ck-item-title">3. 나만의 CK 남기고 저장하기</div>
+              <div class="ck-item-story">창고에 담거나 <code>+ CK 등록</code>으로 새 연결을 추가하세요. 브라우저(<code>localStorage</code>)에 자동 저장됩니다.</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -578,6 +637,7 @@
       global: [{ label: "← 지도뷰", target: "map" }, { label: "도메인 리스트 →", target: "domain" }],
       list: [{ label: "← 스토리뷰", target: "story" }, { label: "도메인 리스트 →", target: "domain" }],
       domain: [{ label: "리스트뷰 →", target: "list" }, { label: "지도뷰 →", target: "map" }],
+      guide: [{ label: "퀴즈뷰 →", target: "quiz" }, { label: "지도뷰 →", target: "map" }],
       vault: [{ label: "← 리스트뷰", target: "list" }],
       hof: [{ label: "← 스토리뷰", target: "story" }]
     };
@@ -673,6 +733,7 @@
       if (view === "domain") renderDomainList();
       if (view === "vault") renderVault();
       if (view === "hof") renderHof();
+      if (view === "guide") {}
     }
     function prevCard() { currentIdx = (currentIdx - 1 + ckData.length) % ckData.length; refreshActive(); }
     function nextCard() { currentIdx = (currentIdx + 1) % ckData.length; refreshActive(); }
