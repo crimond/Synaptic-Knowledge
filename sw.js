@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yeonji-ck-v5-7-';
+const CACHE_NAME = 'yeonji-ck-v0-5-7-';
 const ASSETS = [
   './',
   './index.html',
