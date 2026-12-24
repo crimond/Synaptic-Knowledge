@@ -106,13 +106,35 @@
     .badge-reward { background: rgba(251,191,36,0.14); color: var(--gold); border-color: rgba(251,191,36,0.35); }
     .badge-count { background: rgba(56,189,248,0.14); color: var(--accent); border-color: rgba(56,189,248,0.35); font-weight: 800; }
 
-    .quiz-triad { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 24px 0; flex-wrap: wrap; }
-    .quiz-box { padding: 16px 22px; border-radius: 16px; background: var(--surface-2); border: 1px solid rgba(56,189,248,0.45); font-size: 1.35rem; font-weight: 800; }
+    .quiz-stage { perspective: 1200px; max-width: 680px; margin: 18px auto 14px; }
+    .quiz-flip-card {
+      position: relative; min-height: 250px; transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer;
+    }
+    .quiz-flip-card.flipped { transform: rotateY(180deg); }
+    .quiz-face {
+      width: 100%; min-height: 250px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: linear-gradient(155deg, #162036, #0d1424); border: 1px solid rgba(56,189,248,0.42);
+      border-radius: 22px; padding: 28px 22px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px; box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+    }
+    .quiz-face.back {
+      position: absolute; top: 0; left: 0; transform: rotateY(180deg);
+      border-color: rgba(52,211,153,0.55); background: linear-gradient(155deg, #102432, #0c1724);
+    }
+    .quiz-triad { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 8px 0; flex-wrap: wrap; }
+    .quiz-box { padding: 14px 22px; border-radius: 16px; background: var(--surface-2); border: 1px solid rgba(56,189,248,0.45); font-size: 1.35rem; font-weight: 800; }
     .quiz-blank {
-      width: 74px; height: 74px; border-radius: 50%; border: 2px dashed var(--accent-2);
-      display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 800; color: var(--accent-2);
+      width: 66px; height: 66px; border-radius: 50%; border: 2px dashed var(--accent-2);
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: var(--accent-2);
       background: rgba(167,139,250,0.14);
     }
+    .quiz-hint-box {
+      min-height: 24px; color: var(--gold); font-size: 0.92rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 999px; background: rgba(251,191,36,0.1);
+      border: 1px solid rgba(251,191,36,0.3); display: none;
+    }
+    .quiz-hint-box.show { display: inline-block; }
     .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; max-width: 680px; margin: 0 auto 14px; }
     .choice-btn {
       padding: 11px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2);
@@ -252,7 +274,7 @@
         <button class="tab-btn" data-view="map" onclick="switchView('map')">지도</button>
         <button class="tab-btn" data-view="global" onclick="switchView('global')">전체지도</button>
         <button class="tab-btn" data-view="list" onclick="switchView('list')">리스트</button>
-        <button class="tab-btn" data-view="domain" onclick="switchView('domain')">도메인</button>
+        <button class="tab-btn" data-view="domain" onclick="switchView('domain')">역 목록</button>
         <button class="tab-btn" data-view="guide" onclick="switchView('guide')">소개</button>
       </div>
       <button class="btn-secondary" onclick="switchView('vault')">창고 <span id="vaultCount">0</span></button>
@@ -282,23 +304,37 @@
     <section class="view-section active" id="view-quiz">
       <div class="card-panel" style="text-align:center;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="badge badge-type">퀴즈뷰 · 호기심 유발</span>
-          <span style="color:var(--muted); font-size:0.85rem;" id="quizCounter">1 / 10</span>
+          <span class="badge badge-type">🚇 노선 퀴즈카드 · 클릭해서 뒤집기</span>
+          <span style="color:var(--muted); font-size:0.85rem;" id="quizCounter">1 / 11</span>
         </div>
-        <div class="quiz-triad">
-          <div class="quiz-box" id="quizA"></div>
-          <span style="color:var(--muted)">—</span>
-          <div class="quiz-blank" id="quizBlank">?</div>
-          <span style="color:var(--muted)">—</span>
-          <div class="quiz-box" id="quizB"></div>
+
+        <div class="quiz-stage">
+          <div class="quiz-flip-card" id="quizFlipCard" onclick="flipQuizToStory()">
+            <div class="quiz-face front">
+              <div class="quiz-triad">
+                <div class="quiz-box" id="quizA"></div>
+                <span style="color:var(--muted)">—</span>
+                <div class="quiz-blank" id="quizBlank">?</div>
+                <span style="color:var(--muted)">—</span>
+                <div class="quiz-box" id="quizB"></div>
+              </div>
+              <div class="quiz-hint-box" id="quizHint"></div>
+              <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">카드를 클릭하면 환승역이 공개되며 스토리뷰로 이동합니다</div>
+            </div>
+            <div class="quiz-face back">
+              <span class="badge badge-verified">★ 환승역 공개</span>
+              <div style="font-size:1.5rem; font-weight:800; color:#a7f3d0;" id="quizBackAnswer"></div>
+              <div style="font-size:0.95rem; color:#e2e8f0; max-width:520px;" id="quizBackHook"></div>
+              <div style="font-size:0.8rem; color:var(--accent);">스토리뷰로 이동 중...</div>
+            </div>
+          </div>
         </div>
-        <p id="quizHint" style="color:var(--muted); margin-bottom:14px;"></p>
-        <div class="choice-grid" id="quizChoices"></div>
-        <div id="quizFeedback" style="min-height:24px; font-weight:700; margin-bottom:12px;"></div>
-        <div style="display:flex; justify-content:center; gap:8px;">
-          <button class="btn-secondary" onclick="prevCard()">← 이전 문제</button>
-          <button class="btn-primary" onclick="switchView('story')">스토리뷰로 이동 →</button>
-          <button class="btn-secondary" onclick="nextCard()">다음 문제 →</button>
+
+        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:8px;">
+          <button class="btn-secondary" onclick="prevCard()">← 이전 역</button>
+          <button class="btn-secondary" id="btnShowHint" onclick="toggleQuizHint()">💡 힌트 보기</button>
+          <button class="btn-primary" onclick="flipQuizToStory()">카드 뒤집고 스토리 보기 →</button>
+          <button class="btn-secondary" onclick="nextCard()">다음 역 →</button>
         </div>
       </div>
     </section>
@@ -395,7 +431,7 @@
           <span id="listFilterBadge" class="badge badge-count" style="display:none;"></span>
           <button class="btn-secondary" id="clearFilterBtn" style="display:none;" onclick="clearNodeFilter()">필터 해제</button>
         </div>
-        <button class="btn-secondary" onclick="switchView('domain')">🏷️ 도메인 리스트로 →</button>
+        <button class="btn-secondary" onclick="switchView('domain')">🏷️ 역 목록으로 →</button>
       </div>
       <div class="ck-list" id="ckList"></div>
     </section>
@@ -405,7 +441,7 @@
       <div class="card-panel">
         <div class="list-toolbar" style="margin-bottom:14px;">
           <div>
-            <h2 style="font-size:1.1rem;">🏷️ 역이름 리스트 (지식도메인 리스트)</h2>
+            <h2 style="font-size:1.1rem;">🏷️ 역이름 리스트 (지식역 목록)</h2>
             <p style="font-size:0.83rem; color:var(--muted); margin-top:2px;">
               노드별 CK 연결 수를 확인하고 이름순·연결순으로 정렬해 CK 리스트뷰 또는 지도뷰로 바로 이동합니다.
             </p>
@@ -418,7 +454,7 @@
         <table class="domain-table">
           <thead>
             <tr>
-              <th>역이름 (지식도메인)</th>
+              <th>역 이름 (노선 허브)</th>
               <th>의미 구분 (Disambiguation)</th>
               <th>CK 연결수</th>
               <th>바로가기</th>
@@ -461,7 +497,7 @@
               <tr><td><strong>1. 퀴즈뷰</strong></td><td>4지선다로 브리지 개념(M)을 맞혀 보는 학습 화면입니다.</td></tr>
               <tr><td><strong>2. 스토리뷰</strong></td><td>연결 배경·출처·중의어 구분(지식 근거)을 읽고 좋아요/창고/댓글을 남깁니다.</td></tr>
               <tr><td><strong>3. 지도뷰 / 4. 전체 지도뷰</strong></td><td>노드를 드래그해 핀(📌) 고정하고, 환승역(<code>+N ↗</code>)이나 캡슐을 눌러 노선을 확장합니다.</td></tr>
-              <tr><td><strong>5. 리스트뷰 / 6. 도메인 리스트</strong></td><td>인기순·최신순 정렬과 역이름(지식도메인)별 CK 연결 수 필터링을 제공합니다.</td></tr>
+              <tr><td><strong>5. 리스트뷰 / 6. 역 목록</strong></td><td>인기순·최신순 정렬과 역이름(지식도메인)별 CK 연결 수 필터링을 제공합니다.</td></tr>
               <tr><td><strong>🗄️ 창고 / 🏆 명예의 전당 / + CK 등록</strong></td><td>관심 CK 보관, 보상 검증 정책 토글, 중의어 검색 기반 새 CK 등록을 지원합니다.</td></tr>
             </tbody>
           </table>
@@ -668,9 +704,9 @@
     const routeMap = {
       quiz: [{ label: "스토리뷰 →", target: "story" }],
       story: [{ label: "← 퀴즈뷰", target: "quiz" }, { label: "지도뷰 →", target: "map" }, { label: "리스트뷰 →", target: "list" }],
-      map: [{ label: "← 스토리뷰", target: "story" }, { label: "전체 지도뷰 →", target: "global" }, { label: "도메인 리스트 →", target: "domain" }],
-      global: [{ label: "← 지도뷰", target: "map" }, { label: "도메인 리스트 →", target: "domain" }],
-      list: [{ label: "← 스토리뷰", target: "story" }, { label: "도메인 리스트 →", target: "domain" }],
+      map: [{ label: "← 스토리뷰", target: "story" }, { label: "전체 지도뷰 →", target: "global" }, { label: "역 목록 →", target: "domain" }],
+      global: [{ label: "← 지도뷰", target: "map" }, { label: "역 목록 →", target: "domain" }],
+      list: [{ label: "← 스토리뷰", target: "story" }, { label: "역 목록 →", target: "domain" }],
       domain: [{ label: "리스트뷰 →", target: "list" }, { label: "지도뷰 →", target: "map" }],
       guide: [{ label: "퀴즈뷰 →", target: "quiz" }, { label: "지도뷰 →", target: "map" }],
       vault: [{ label: "← 리스트뷰", target: "list" }],
@@ -886,7 +922,7 @@
       if (filterNodeId) {
         badge.style.display = "inline-block";
         clearBtn.style.display = "inline-block";
-        badge.textContent = `도메인 필터: ${getNodeDisp(filterNodeId)} (${getNodeSense(filterNodeId)})`;
+        badge.textContent = `역 필터: ${getNodeDisp(filterNodeId)} (${getNodeSense(filterNodeId)})`;
       } else {
         badge.style.display = "none";
         clearBtn.style.display = "none";
