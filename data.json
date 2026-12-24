@@ -1,0 +1,704 @@
+{
+  "version": "0.6.3",
+  "nodeRegistry": {
+    "node_incheon": {
+      "id": "node_incheon",
+      "origin_lang": "ko",
+      "disambiguation": "대한민국 항구도시",
+      "aliases": [
+        "인천광역시"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "인천",
+          "roman": "Incheon"
+        },
+        "en": {
+          "disp": "Incheon"
+        },
+        "ja": {
+          "disp": "仁川",
+          "roman": "Incheon"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C"
+    },
+    "node_inha": {
+      "id": "node_inha",
+      "origin_lang": "ko",
+      "disambiguation": "인천·하와이 이민 성금으로 설립된 대학",
+      "aliases": [
+        "인하대학교"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "인하대",
+          "roman": "Inha Univ."
+        },
+        "en": {
+          "disp": "Inha University"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EC%9D%B8%ED%95%98%EB%8C%80%ED%95%99%EA%B5%90"
+    },
+    "node_hawaii": {
+      "id": "node_hawaii",
+      "origin_lang": "en",
+      "disambiguation": "태평양 제도·미국 주",
+      "aliases": [
+        "하와이주"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "하와이",
+          "roman": "Hawaiʻi"
+        },
+        "en": {
+          "disp": "Hawaii"
+        },
+        "ja": {
+          "disp": "ハワイ",
+          "roman": "Hawai"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%ED%95%98%EC%99%80%EC%9D%B4%EC%A3%BC"
+    },
+    "node_ukulele": {
+      "id": "node_ukulele",
+      "origin_lang": "haw",
+      "disambiguation": "4현 현악기",
+      "aliases": [
+        "마셰트"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "우쿨렐레",
+          "roman": "Ukulele"
+        },
+        "en": {
+          "disp": "Ukulele"
+        },
+        "ja": {
+          "disp": "ウクレレ",
+          "roman": "Ukulele"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EC%9A%B0%EC%BF%A8%EB%A0%90%EB%A0%88"
+    },
+    "node_portugal": {
+      "id": "node_portugal",
+      "origin_lang": "pt",
+      "disambiguation": "이베리아반도 국가",
+      "aliases": [
+        "포르투갈 공화국"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "포르투갈",
+          "roman": "Portugal"
+        },
+        "en": {
+          "disp": "Portugal"
+        },
+        "ja": {
+          "disp": "ポルトガル",
+          "roman": "Porutogaru"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%ED%8F%AC%EB%A5%B4%ED%88%AC%EA%B0%88"
+    },
+    "node_car": {
+      "id": "node_car",
+      "origin_lang": "ko",
+      "disambiguation": "바퀴 달린 이동수단",
+      "aliases": [
+        "자동차",
+        "승용차"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "차",
+          "roman": "cha"
+        },
+        "en": {
+          "disp": "car"
+        },
+        "ja": {
+          "disp": "車",
+          "roman": "kuruma"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EC%9E%90%EB%8F%99%EC%B0%A8"
+    },
+    "node_tea": {
+      "id": "node_tea",
+      "origin_lang": "ko",
+      "disambiguation": "찻잎을 우려 마시는 음료",
+      "aliases": [
+        "녹차",
+        "홍차",
+        "다도"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "차",
+          "roman": "cha"
+        },
+        "en": {
+          "disp": "tea"
+        },
+        "ja": {
+          "disp": "茶",
+          "roman": "cha"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EC%B0%A8_%28%EC%9D%8C%EB%A3%8C%29"
+    },
+    "node_tealeaf": {
+      "id": "node_tealeaf",
+      "origin_lang": "ko",
+      "disambiguation": "차나무 잎",
+      "aliases": [
+        "찻잎"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "찻잎",
+          "roman": "chat-ip"
+        },
+        "en": {
+          "disp": "tea leaf"
+        },
+        "ja": {
+          "disp": "茶葉",
+          "roman": "chaba"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EC%B0%A8%EB%82%98%EB%AC%B4"
+    },
+    "node_jeong": {
+      "id": "node_jeong",
+      "origin_lang": "ko",
+      "disambiguation": "한국 문화 특유의 정서(무번역 고유어)",
+      "aliases": [
+        "정서",
+        "인정"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "정",
+          "roman": "Jeong"
+        },
+        "ja": {
+          "disp": "情",
+          "roman": "Jō"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EC%A0%95_%28%EA%B0%90%EC%A0%95%29"
+    },
+    "node_jeong_bridge": {
+      "id": "node_jeong_bridge",
+      "origin_lang": "ko",
+      "disambiguation": "나눔·공동체 의식",
+      "aliases": [
+        "반찬 나눔"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "품앗이",
+          "roman": "Pumasi"
+        },
+        "en": {
+          "disp": "mutual aid"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%ED%92%88%EC%95%97%EC%9D%B4"
+    },
+    "node_hygge": {
+      "id": "node_hygge",
+      "origin_lang": "da",
+      "disambiguation": "덴마크의 아늑한 행복감",
+      "aliases": [
+        "휘게"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "휘게",
+          "roman": "Hygge"
+        },
+        "en": {
+          "disp": "hygge"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%ED%9C%98%EA%B2%8C"
+    },
+    "node_tempura": {
+      "id": "node_tempura",
+      "origin_lang": "pt",
+      "disambiguation": "튀김 요리",
+      "aliases": [
+        "덴푸라"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "덴푸라",
+          "roman": "Tempura"
+        },
+        "en": {
+          "disp": "tempura"
+        },
+        "ja": {
+          "disp": "天ぷら",
+          "roman": "Tenpura"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EB%8D%B4%ED%91%B8%EB%9D%BC"
+    },
+    "node_japan": {
+      "id": "node_japan",
+      "origin_lang": "ja",
+      "disambiguation": "동아시아 섬나라",
+      "aliases": [
+        "일본국"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "일본",
+          "roman": "Japan"
+        },
+        "en": {
+          "disp": "Japan"
+        },
+        "ja": {
+          "disp": "日本",
+          "roman": "Nihon"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EC%9D%BC%EB%B3%B8"
+    },
+    "node_coffee": {
+      "id": "node_coffee",
+      "origin_lang": "ar",
+      "disambiguation": "원두 음료",
+      "aliases": [
+        "에스프레소"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "커피",
+          "roman": "Coffee"
+        },
+        "en": {
+          "disp": "coffee"
+        },
+        "ja": {
+          "disp": "コーヒー",
+          "roman": "Kōhī"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EC%BB%A4%ED%94%BC"
+    },
+    "node_ethiopia": {
+      "id": "node_ethiopia",
+      "origin_lang": "am",
+      "disambiguation": "동아프리카 국가",
+      "aliases": [
+        "아비시니아"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "에티오피아",
+          "roman": "Ethiopia"
+        },
+        "en": {
+          "disp": "Ethiopia"
+        },
+        "ja": {
+          "disp": "エチオピア",
+          "roman": "Etiopia"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EC%97%90%ED%8B%B0%EC%98%A4%ED%94%BC%EC%95%84"
+    },
+    "node_sausage": {
+      "id": "node_sausage",
+      "origin_lang": "de",
+      "disambiguation": "가공육",
+      "aliases": [
+        "소시지"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "소시지",
+          "roman": "Sausage"
+        },
+        "en": {
+          "disp": "sausage"
+        },
+        "ja": {
+          "disp": "ソーセージ",
+          "roman": "Sōsēji"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EC%86%8C%EC%8B%9C%EC%A7%80"
+    },
+    "node_germany": {
+      "id": "node_germany",
+      "origin_lang": "de",
+      "disambiguation": "중부 유럽 국가",
+      "aliases": [
+        "독일"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "독일",
+          "roman": "Germany"
+        },
+        "en": {
+          "disp": "Germany"
+        },
+        "ja": {
+          "disp": "ドイツ",
+          "roman": "Doitsu"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EB%8F%85%EC%9D%BC"
+    },
+    "node_patagonia": {
+      "id": "node_patagonia",
+      "origin_lang": "en",
+      "disambiguation": "친환경 아웃도어 브랜드",
+      "aliases": [
+        "Patagonia",
+        "이본 쉬나드"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "파타고니아",
+          "roman": "Patagonia"
+        },
+        "en": {
+          "disp": "Patagonia"
+        },
+        "ja": {
+          "disp": "パタゴニア",
+          "roman": "Patagonia"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%ED%8C%8C%ED%83%80%EA%B3%A0%EB%8B%88%EC%95%84_%28%EA%B8%B0%EC%97%85%29"
+    },
+    "node_climbing": {
+      "id": "node_climbing",
+      "origin_lang": "en",
+      "disambiguation": "암벽 등반 스포츠",
+      "aliases": [
+        "암벽등반",
+        "클라이밍"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "클라이밍",
+          "roman": "Climbing"
+        },
+        "en": {
+          "disp": "Climbing"
+        },
+        "ja": {
+          "disp": "クライミング",
+          "roman": "Climbing"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EC%95%94%EB%B2%BD%EB%93%B1%EB%B0%98"
+    },
+    "node_insubong": {
+      "id": "node_insubong",
+      "origin_lang": "ko",
+      "disambiguation": "북한산 화강암 암벽 봉우리",
+      "aliases": [
+        "북한산 인수봉",
+        "쉬나드 길"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "인수봉",
+          "roman": "Insubong"
+        },
+        "en": {
+          "disp": "Insubong Peak"
+        },
+        "ja": {
+          "disp": "仁寿峰",
+          "roman": "Insubong"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%88%98%EB%B4%89"
+    }
+  },
+  "ckData": [
+    {
+      "id": "ck_001",
+      "hook": "인천·하와이 이민 성금이 만든 ‘인하대’ 이름의 유래",
+      "created_at": "2026-12-14",
+      "author": "역사큐레이터",
+      "a": "node_incheon",
+      "m": "node_inha",
+      "b": "node_hawaii",
+      "synapse_type": "명칭 유래",
+      "hint": "두 도시 글자를 합친 대학",
+      "story": "인천 이민자 성금으로 세워진 인하대는 인천과 하와이를 잇습니다.",
+      "ref": "인하대학교",
+      "reactions": {
+        "likes": 15,
+        "dislikes": 1,
+        "userVote": null
+      },
+      "comments": [
+        {
+          "author": "지식항해사",
+          "text": "출발점 퀴즈로 좋아요!",
+          "date": "2026-12-15"
+        }
+      ],
+      "reward": {
+        "points": 10,
+        "ref_bonus": 10
+      }
+    },
+    {
+      "id": "ck_002",
+      "hook": "포르투갈 이민자의 현악기가 하와이에서 우쿨렐레가 되기까지",
+      "created_at": "2026-12-15",
+      "author": "지식항해사",
+      "a": "node_hawaii",
+      "m": "node_ukulele",
+      "b": "node_portugal",
+      "synapse_type": "문화 전파",
+      "hint": "포르투갈 이민자의 현악기",
+      "story": "포르투갈 이민자들이 가져온 현악기가 하와이에서 우쿨렐레가 되었습니다.",
+      "ref": "우쿨렐레",
+      "reactions": {
+        "likes": 11,
+        "dislikes": 2,
+        "userVote": null
+      },
+      "comments": [],
+      "reward": {
+        "points": 30,
+        "ref_bonus": 10
+      }
+    },
+    {
+      "id": "ck_003",
+      "hook": "동음이의어 ‘차’ 두 개념이 찻잎 운송 맥락에서 만나는 법",
+      "created_at": "2026-12-16",
+      "author": "시냅스헌터",
+      "a": "node_car",
+      "m": "node_tealeaf",
+      "b": "node_tea",
+      "synapse_type": "중의어 대비",
+      "hint": "동음이의어 '차' 두 개념의 접점",
+      "story": "한글로는 같지만 '차(자동차)'와 '차(음료)'는 다른 개념이며, 찻잎 운송이라는 맥락에서 만날 수 있습니다.",
+      "ref": "동음이의어",
+      "reactions": {
+        "likes": 18,
+        "dislikes": 1,
+        "userVote": null
+      },
+      "comments": [
+        {
+          "author": "나(탐험가)",
+          "text": "중의어 분리가 핵심이네요!",
+          "date": "2026-12-17"
+        }
+      ],
+      "reward": {
+        "points": 10,
+        "ref_bonus": 10
+      }
+    },
+    {
+      "id": "ck_004",
+      "hook": "번역이 어려운 한국의 ‘정’과 덴마크 ‘휘게’의 결 비교",
+      "created_at": "2026-12-17",
+      "author": "나(탐험가)",
+      "a": "node_jeong",
+      "m": "node_jeong_bridge",
+      "b": "node_hygge",
+      "synapse_type": "다국어·무번역 비교",
+      "hint": "영어에 1:1 번역이 없는 정서",
+      "story": "한국의 '정'은 영어에 딱 맞는 단어가 없어 로마자/설명 폴백을 쓰며, 덴마크 '휘게'와 정서적 결을 비교할 수 있습니다.",
+      "ref": "문화비교",
+      "reactions": {
+        "likes": 14,
+        "dislikes": 0,
+        "userVote": null
+      },
+      "comments": [],
+      "reward": {
+        "points": 30,
+        "ref_bonus": 10
+      }
+    },
+    {
+      "id": "ck_005",
+      "hook": "포르투갈 선교사의 튀김 조리법이 일본 덴푸라가 된 사연",
+      "created_at": "2026-12-18",
+      "author": "역사큐레이터",
+      "a": "node_portugal",
+      "m": "node_tempura",
+      "b": "node_japan",
+      "synapse_type": "언어·음식 전파",
+      "hint": "선교사가 전한 튀김",
+      "story": "포르투갈 선교사의 조리법이 일본에서 덴푸라로 자리 잡았습니다.",
+      "ref": "덴푸라",
+      "reactions": {
+        "likes": 8,
+        "dislikes": 2,
+        "userVote": null
+      },
+      "comments": [],
+      "reward": {
+        "points": 30,
+        "ref_bonus": 10
+      }
+    },
+    {
+      "id": "ck_006",
+      "hook": "에티오피아 커피가 하와이 코나 농장까지 이어진 여정",
+      "created_at": "2026-12-19",
+      "author": "지식항해사",
+      "a": "node_hawaii",
+      "m": "node_coffee",
+      "b": "node_ethiopia",
+      "synapse_type": "작물 전파",
+      "hint": "코나 커피와 기원지",
+      "story": "에티오피아에서 시작된 커피 문화가 세계를 거쳐 하와이 코나 농장까지 이어집니다.",
+      "ref": "커피",
+      "reactions": {
+        "likes": 7,
+        "dislikes": 1,
+        "userVote": null
+      },
+      "comments": [],
+      "reward": {
+        "points": 30,
+        "ref_bonus": 10
+      }
+    },
+    {
+      "id": "ck_007",
+      "hook": "독일 소시지 문화가 자동차 로드트립과 함께 떠오르는 이유",
+      "created_at": "2026-12-20",
+      "author": "시냅스헌터",
+      "a": "node_germany",
+      "m": "node_sausage",
+      "b": "node_car",
+      "synapse_type": "생활사 연결",
+      "hint": "고속도로 휴게소와 이동수단",
+      "story": "독일의 소시지 문화는 자동차 여행·로드트립의 상징과 자주 함께 등장합니다.",
+      "ref": "소시지",
+      "reactions": {
+        "likes": 6,
+        "dislikes": 3,
+        "userVote": null
+      },
+      "comments": [],
+      "reward": {
+        "points": 30,
+        "ref_bonus": 0
+      }
+    },
+    {
+      "id": "ck_008",
+      "hook": "음료로서의 ‘차’와 커피가 만든 세계 양대 카페인 축",
+      "created_at": "2026-12-21",
+      "author": "나(탐험가)",
+      "a": "node_tea",
+      "m": "node_coffee",
+      "b": "node_ethiopia",
+      "synapse_type": "기호음료 비교",
+      "hint": "차(음료)와 커피의 교차",
+      "story": "음료로서의 '차'는 커피와 함께 세계 양대 카페인 문화 축을 이룹니다.",
+      "ref": "기호음료",
+      "reactions": {
+        "likes": 5,
+        "dislikes": 4,
+        "userVote": null
+      },
+      "comments": [],
+      "reward": {
+        "points": 30,
+        "ref_bonus": 10
+      }
+    },
+    {
+      "id": "ck_009",
+      "hook": "‘차(음료)’ 환승 허브로 다시 읽는 동아시아 항구 교류",
+      "created_at": "2026-12-22",
+      "author": "역사큐레이터",
+      "a": "node_japan",
+      "m": "node_tea",
+      "b": "node_incheon",
+      "synapse_type": "환승 허브 연결",
+      "hint": "차(음료) 노드를 통한 재연결",
+      "story": "동아시아 차(음료) 문화권의 접점을 통해 항구 도시 간 교류를 살핍니다.",
+      "ref": "차문화",
+      "reactions": {
+        "likes": 4,
+        "dislikes": 0,
+        "userVote": null
+      },
+      "comments": [],
+      "reward": {
+        "points": 50,
+        "ref_bonus": 10
+      }
+    },
+    {
+      "id": "ck_010",
+      "hook": "따뜻한 차 한 잔이 완성하는 휘게의 아늑함",
+      "created_at": "2026-12-23",
+      "author": "지식항해사",
+      "a": "node_hygge",
+      "m": "node_tea",
+      "b": "node_germany",
+      "synapse_type": "일상 정서 연결",
+      "hint": "따뜻한 차 한 잔의 여유",
+      "story": "휘게의 아늑함은 따뜻한 차(음료)와 함께할 때 더욱 선명해집니다.",
+      "ref": "휘게",
+      "reactions": {
+        "likes": 10,
+        "dislikes": 1,
+        "userVote": null
+      },
+      "comments": [],
+      "reward": {
+        "points": 50,
+        "ref_bonus": 10
+      }
+    },
+    {
+      "id": "ck_011",
+      "hook": "회사대표 이본 쉬나드가 인수봉에 암벽등반로를 개척했다.",
+      "created_at": "2026-12-24",
+      "author": "나(탐험가)",
+      "a": "node_patagonia",
+      "m": "node_climbing",
+      "b": "node_insubong",
+      "synapse_type": "브랜드·인물 인연",
+      "hint": "파타고니아 창립자와 북한산의 인연",
+      "story": "아웃도어 브랜드 파타고니아는 친환경 보호를 사업의 가치로 내세우지요. 사실 회사의 시작은 의류가 아니라 산악전문장비였구요. 산악인이자 창립자 이본 쉬나드는 1960년대 주한미군으로 근무할 때 인수봉 암벽을 오르내리며 쉬나드 A, B라는 암벽등반루트를 개척한 인연도 있지요.",
+      "ref": "이본 쉬나드·인수봉",
+      "reactions": {
+        "likes": 0,
+        "dislikes": 0,
+        "userVote": null
+      },
+      "comments": [],
+      "reward": {
+        "points": 30,
+        "ref_bonus": 10
+      }
+    }
+  ]
+}

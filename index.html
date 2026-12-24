@@ -659,7 +659,7 @@
     const wikiUrl = (n) => `https://ko.wikipedia.org/wiki/${encodeURIComponent(n)}`;
     const lineColors = ["#38bdf8", "#34d399", "#fb7185", "#a78bfa", "#fbbf24", "#2dd4bf", "#f97316", "#22d3ee"];
 
-    const defaultNodeRegistry = {
+    let defaultNodeRegistry = {
       node_incheon: { id: "node_incheon", origin_lang: "ko", disambiguation: "대한민국 항구도시", aliases: ["인천광역시"], labels: { ko: { disp: "인천", roman: "Incheon" }, en: { disp: "Incheon" }, ja: { disp: "仁川", roman: "Incheon" } }, wiki: wikiUrl("인천광역시") },
       node_inha: { id: "node_inha", origin_lang: "ko", disambiguation: "인천·하와이 이민 성금으로 설립된 대학", aliases: ["인하대학교"], labels: { ko: { disp: "인하대", roman: "Inha Univ." }, en: { disp: "Inha University" } }, wiki: wikiUrl("인하대학교") },
       node_hawaii: { id: "node_hawaii", origin_lang: "en", disambiguation: "태평양 제도·미국 주", aliases: ["하와이주"], labels: { ko: { disp: "하와이", roman: "Hawaiʻi" }, en: { disp: "Hawaii" }, ja: { disp: "ハワイ", roman: "Hawai" } }, wiki: wikiUrl("하와이주") },
@@ -682,7 +682,7 @@
       node_insubong: { id: "node_insubong", origin_lang: "ko", disambiguation: "북한산 화강암 암벽 봉우리", aliases: ["북한산 인수봉", "쉬나드 길"], labels: { ko: { disp: "인수봉", roman: "Insubong" }, en: { disp: "Insubong Peak" }, ja: { disp: "仁寿峰", roman: "Insubong" } }, wiki: wikiUrl("인수봉") }
     };
 
-    const defaultCkData = [
+    let defaultCkData = [
       { id: "ck_001", hook: "인천·하와이 이민 성금이 만든 ‘인하대’ 이름의 유래", created_at: "2026-12-14", author: "역사큐레이터", a: "node_incheon", m: "node_inha", b: "node_hawaii", synapse_type: "명칭 유래", hint: "두 도시 글자를 합친 대학", story: "인천 이민자 성금으로 세워진 인하대는 인천과 하와이를 잇습니다.", ref: "인하대학교", reactions: { likes: 15, dislikes: 1, userVote: null }, comments: [{ author: "지식항해사", text: "출발점 퀴즈로 좋아요!", date: "2026-12-15" }], reward: { points: 10, ref_bonus: 10 } },
       { id: "ck_002", hook: "포르투갈 이민자의 현악기가 하와이에서 우쿨렐레가 되기까지", created_at: "2026-12-15", author: "지식항해사", a: "node_hawaii", m: "node_ukulele", b: "node_portugal", synapse_type: "문화 전파", hint: "포르투갈 이민자의 현악기", story: "포르투갈 이민자들이 가져온 현악기가 하와이에서 우쿨렐레가 되었습니다.", ref: "우쿨렐레", reactions: { likes: 11, dislikes: 2, userVote: null }, comments: [], reward: { points: 30, ref_bonus: 10 } },
       { id: "ck_003", hook: "동음이의어 ‘차’ 두 개념이 찻잎 운송 맥락에서 만나는 법", created_at: "2026-12-16", author: "시냅스헌터", a: "node_car", m: "node_tealeaf", b: "node_tea", synapse_type: "중의어 대비", hint: "동음이의어 '차' 두 개념의 접점", story: "한글로는 같지만 '차(자동차)'와 '차(음료)'는 다른 개념이며, 찻잎 운송이라는 맥락에서 만날 수 있습니다.", ref: "동음이의어", reactions: { likes: 18, dislikes: 1, userVote: null }, comments: [{ author: "나(탐험가)", text: "중의어 분리가 핵심이네요!", date: "2026-12-17" }], reward: { points: 10, ref_bonus: 10 } },
@@ -1346,22 +1346,40 @@
     });
 
     // Boot
-    loadState();
-    document.getElementById("langSelect").value = currentLang;
-    if (currentUser) {
-      document.getElementById("authBtn").textContent = `✉️ ${currentUser.nick}`;
-      document.getElementById("sessionUserLabel").textContent = `${currentUser.nick} (${currentUser.email})`;
+
+async function loadExternalData() {
+      try {
+        const res = await fetch("./data.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (data.nodeRegistry) {
+          defaultNodeRegistry = data.nodeRegistry;
+          nodeRegistry = JSON.parse(JSON.stringify(data.nodeRegistry));
+        }
+        if (Array.isArray(data.ckData) && data.ckData.length) {
+          defaultCkData = data.ckData;
+          ckData = JSON.parse(JSON.stringify(data.ckData));
+        }
+      } catch (err) {
+        console.warn("외부 data.json 로드 실패, 내장 기본값 사용:", err);
+      }
     }
-    document.getElementById("policyToggle").textContent = rewardPolicy === "unconditional" ? "초기: 무조건 지급" : "검증: (좋아요-별로)>3";
-    document.getElementById("vaultCount").textContent = vaultIds.size;
-    recalculateUsers();
-    renderIntro();
-    switchView("quiz");
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
+
+    // Boot
+    (async function initApp() {
+      await loadExternalData();
+      loadState();
+      document.getElementById("langSelect").value = currentLang;
+      if (currentUser) {
+        document.getElementById("authBtn").textContent = `✉️ ${currentUser.nick}`;
+        document.getElementById("sessionUserLabel").textContent = `${currentUser.nick} (${currentUser.email})`;
+      }
+      document.getElementById("policyToggle").textContent = rewardPolicy === "unconditional" ? "초기: 무조건 지급" : "검증: (좋아요-별로)>3";
+      document.getElementById("vaultCount").textContent = vaultIds.size;
+      recalculateUsers();
+      renderIntro();
+      switchView("quiz");
+    })();    
   </script>
 </body>
 </html>
