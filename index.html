@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>연지 v0.6.2 · Connecting Knowledge</title>
+  <title>연지 v0.6.3 · Connecting Knowledge</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -65,6 +65,14 @@
     .btn-secondary:hover { background: var(--surface-2); }
     .btn-secondary.active-mode { border-color: var(--gold); color: var(--gold); background: rgba(251,191,36,0.12); }
 
+    /* Splash Overlay (Shows every visit for testing) */
+    #splashOverlay {
+      position: fixed; inset: 0; z-index: 250; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px; cursor: pointer;
+      background: radial-gradient(circle at center, #172544 0%, #070b14 75%);
+      transition: opacity 0.45s ease;
+    }
+
     .intro-overlay {
       position: fixed; inset: 0; background: rgba(6, 9, 17, 0.88); backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center; z-index: 120; padding: 18px;
@@ -95,6 +103,13 @@
     .badge-verified { background: rgba(52,211,153,0.14); color: var(--green); border-color: rgba(52,211,153,0.35); }
     .badge-reward { background: rgba(251,191,36,0.14); color: var(--gold); border-color: rgba(251,191,36,0.35); }
     .badge-count { background: rgba(56,189,248,0.14); color: var(--accent); border-color: rgba(56,189,248,0.35); font-weight: 800; }
+
+    .concept-grid {
+      display: grid; grid-template-columns: 1.5fr 240px; gap: 14px; align-items: center;
+    }
+    @media (max-width: 768px) {
+      .concept-grid { grid-template-columns: 1fr; }
+    }
 
     .quiz-stage { perspective: 1200px; max-width: 680px; margin: 18px auto 14px; }
     .quiz-flip-card {
@@ -226,6 +241,13 @@
   <link rel="apple-touch-icon" href="./icon-512.svg" />
 </head>
 <body>
+  <!-- Splash Screen (Shows on every visit for testing) -->
+  <div id="splashOverlay" onclick="hideSplash()">
+    <img src="./icon-512.svg" alt="연지 로고" style="width:136px; height:136px; border-radius:28px; box-shadow:0 0 40px rgba(56,189,248,0.35);" />
+    <div style="font-size:1.35rem; font-weight:800; letter-spacing:0.06em;">연지 · YEONJI</div>
+    <div style="font-size:0.84rem; color:var(--muted);">Connecting Knowledge · 클릭하면 바로 시작</div>
+  </div>
+
   <!-- Intro: Today's Quiz Card (3D Flip Version) -->
   <div class="intro-overlay" id="introOverlay">
     <div class="intro-card">
@@ -268,7 +290,7 @@
     <div class="brand">
       <div class="brand-dot"></div>
       <h1>연지</h1>
-      <span>v0.6.2</span>
+      <span>v0.6.3</span>
     </div>
     <div class="nav-controls">
       <div class="tab-group">
@@ -482,11 +504,18 @@
           </div>
         </div>
 
-        <div class="story-box" style="margin-bottom:0;">
-          <strong>왜 ‘연지’인가요?</strong><br/>
-          <strong>연지</strong>는 <strong>연결지식(Connecting Knowledge, CK)</strong>의 줄임말입니다.
-          단편적인 정보 암기 대신 <strong>A — ★ M — B</strong> (출발 역 — 환승 역 — 도착 역)의 삼자 연결로 지식의 맥락을 잇고,
-          아키텍처 관점에서는 <strong>Synaptic Knowledge Framework</strong>로 확장됩니다.
+        <div class="concept-grid">
+          <div class="story-box" style="margin-bottom:0;">
+            <strong>왜 ‘연지’인가요?</strong><br/>
+            <strong>연지</strong>는 <strong>연결지식(Connecting Knowledge, CK)</strong>의 줄임말입니다.
+            단편적인 정보 암기 대신 <strong>A — ★ M — B</strong> (출발 역 — 환승 역 — 도착 역)의 삼자 연결로 지식의 맥락을 잇고,
+            아키텍처 관점에서는 <strong>Synaptic Knowledge Framework</strong>로 확장됩니다.
+          </div>
+          <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:16px; padding:14px; text-align:center;">
+            <img src="./icon-512.svg" alt="연지 로고" style="width:112px; height:112px; object-fit:contain; border-radius:18px;" />
+            <div style="font-size:0.78rem; color:var(--muted); margin-top:8px;">Yeonji Splash Emblem</div>
+            <button class="btn-secondary" style="margin-top:8px; width:100%;" onclick="openSplash()">✨ 스플래시 보기</button>
+          </div>
         </div>
 
         <div>
@@ -607,7 +636,26 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "yeonji_ck_state_v0_6_2";
+    let splashTimer = null;
+    function hideSplash() {
+      const el = document.getElementById("splashOverlay");
+      if (!el) return;
+      if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
+      el.style.opacity = "0";
+      setTimeout(() => { el.style.display = "none"; }, 450);
+    }
+    function openSplash() {
+      const el = document.getElementById("splashOverlay");
+      if (!el) return;
+      el.style.display = "flex";
+      requestAnimationFrame(() => { el.style.opacity = "1"; });
+      splashTimer = setTimeout(hideSplash, 1200);
+    }
+    window.addEventListener("DOMContentLoaded", () => {
+      splashTimer = setTimeout(hideSplash, 1100);
+    });
+
+    const STORAGE_KEY = "yeonji_ck_state_v0_6_3";
     const wikiUrl = (n) => `https://ko.wikipedia.org/wiki/${encodeURIComponent(n)}`;
     const lineColors = ["#38bdf8", "#34d399", "#fb7185", "#a78bfa", "#fbbf24", "#2dd4bf", "#f97316", "#22d3ee"];
 
