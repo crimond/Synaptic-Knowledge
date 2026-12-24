@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>연지 · Connecting Knowledge (CK)</title>
+  <title>연지 v0.5.7 · Connecting Knowledge</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -161,14 +161,23 @@
     .inspector { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 
     .list-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
-    .ck-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+    .ck-list { display: flex; flex-direction: column; gap: 6px; }
     .ck-item {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
-      display: flex; flex-direction: column; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 10px 14px;
+      display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px;
+      min-height: 48px;
     }
-    .ck-item-title { font-weight: 800; font-size: 0.98rem; color: #f8fafc; }
-    .ck-item-story { font-size: 0.85rem; color: #cbd5e1; line-height: 1.55; }
-    .ck-item-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .ck-item:hover { border-color: var(--accent); background: var(--surface-2); }
+    .ck-row-main { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; overflow: hidden; }
+    .ck-item-title { font-weight: 800; font-size: 0.88rem; color: #f8fafc; white-space: nowrap; flex-shrink: 0; }
+    .ck-item-hook { font-size: 0.84rem; color: #bae6fd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+    .ck-item-story { display: none; }
+    .ck-item-foot { display: flex; align-items: center; gap: 6px; flex-shrink: 0; padding-top: 0; border-top: none; }
+    @media (max-width: 768px) {
+      .ck-item { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .ck-row-main { width: 100%; flex-wrap: wrap; }
+      .ck-item-hook { white-space: normal; }
+    }
 
     .domain-table, .hof-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     .domain-table th, .domain-table td, .hof-table th, .hof-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
@@ -234,28 +243,22 @@
     <div class="brand">
       <div class="brand-dot"></div>
       <h1>연지</h1>
-      <span>CK v5.7</span>
+      <span>v0.5.7</span>
     </div>
     <div class="nav-controls">
       <div class="tab-group">
-        <button class="tab-btn active" data-view="quiz" onclick="switchView('quiz')">1. 퀴즈뷰</button>
-        <button class="tab-btn" data-view="story" onclick="switchView('story')">2. 스토리뷰</button>
-        <button class="tab-btn" data-view="map" onclick="switchView('map')">3. 지도뷰</button>
-        <button class="tab-btn" data-view="global" onclick="switchView('global')">4. 전체 지도뷰</button>
-        <button class="tab-btn" data-view="list" onclick="switchView('list')">5. 리스트뷰</button>
-        <button class="tab-btn" data-view="domain" onclick="switchView('domain')">6. 도메인 리스트</button>
-        <button class="tab-btn" data-view="guide" onclick="switchView('guide')">ℹ️ 소개·사용법</button>
+        <button class="tab-btn active" data-view="quiz" onclick="switchView('quiz')">퀴즈</button>
+        <button class="tab-btn" data-view="story" onclick="switchView('story')">스토리</button>
+        <button class="tab-btn" data-view="map" onclick="switchView('map')">지도</button>
+        <button class="tab-btn" data-view="global" onclick="switchView('global')">전체지도</button>
+        <button class="tab-btn" data-view="list" onclick="switchView('list')">리스트</button>
+        <button class="tab-btn" data-view="domain" onclick="switchView('domain')">도메인</button>
+        <button class="tab-btn" data-view="guide" onclick="switchView('guide')">소개</button>
       </div>
-      <select id="langSelect" onchange="setLang(this.value)" style="background:var(--surface); color:var(--text); border:1px solid var(--border); padding:6px 8px; border-radius:8px; font-size:0.8rem;">
-        <option value="ko">🌐 KO</option>
-        <option value="en">🌐 EN</option>
-        <option value="ja">🌐 JA</option>
-      </select>
-      <button class="btn-secondary" onclick="openAuthModal()" id="authBtn">✉️ 이메일 로그인</button>
-      <button class="btn-secondary" onclick="switchView('vault')">🗄️ 창고 (<span id="vaultCount">0</span>)</button>
-      <button class="btn-secondary" onclick="switchView('hof')">🏆 명예의 전당</button>
-      <div class="score-pill">⚡ <span id="myScore">0</span> pt</div>
-      <button class="btn-primary" onclick="openAddModal()">+ CK 등록</button>
+      <button class="btn-secondary" onclick="switchView('vault')">창고 <span id="vaultCount">0</span></button>
+      <button class="btn-secondary" onclick="switchView('hof')">랭킹</button>
+      <div class="score-pill">⚡ <span id="myScore">0</span></div>
+      <button class="btn-primary" onclick="openAddModal()">+ 등록</button>
     </div>
   </header>
 
@@ -263,9 +266,15 @@
     <div class="route-bar" id="routeBar">
       <div class="route-links" id="routeLinks"></div>
       <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-        <span style="font-size:0.78rem; color:var(--muted);" id="sessionUserLabel">게스트 모드</span>
-        <button class="btn-secondary" onclick="openIntro()">🎯 오늘의 퀴즈</button>
-        <button class="btn-secondary" onclick="resetLocalData()" title="저장된 브라우저 데이터 초기화">↺ 데이터 초기화</button>
+        <select id="langSelect" onchange="setLang(this.value)" style="background:var(--surface-2); color:var(--text); border:1px solid var(--border); padding:5px 7px; border-radius:7px; font-size:0.76rem;">
+          <option value="ko">KO</option>
+          <option value="en">EN</option>
+          <option value="ja">JA</option>
+        </select>
+        <button class="btn-secondary" onclick="openAuthModal()" id="authBtn" style="padding:5px 8px; font-size:0.75rem;">로그인</button>
+        <span style="font-size:0.74rem; color:var(--muted); display:none;" id="sessionUserLabel">게스트</span>
+        <button class="btn-secondary" onclick="openIntro()" style="padding:5px 8px; font-size:0.75rem;">오늘의 퀴즈</button>
+        <button class="btn-secondary" onclick="resetLocalData()" style="padding:5px 8px; font-size:0.75rem;" title="저장된 브라우저 데이터 초기화">초기화</button>
       </div>
     </div>
 
@@ -559,7 +568,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "synaptic_ck_state_v5_7";
+    const STORAGE_KEY = "yeonji_ck_state_v0_5_7";
     const wikiUrl = (n) => `https://ko.wikipedia.org/wiki/${encodeURIComponent(n)}`;
     const lineColors = ["#38bdf8", "#34d399", "#fb7185", "#a78bfa", "#fbbf24", "#2dd4bf", "#f97316", "#22d3ee"];
 
@@ -749,7 +758,7 @@
       document.getElementById("routeLinks").innerHTML = `<span class="route-label">이동:</span>` + (routeMap[view] || []).map(l => `<button class="btn-secondary" onclick="switchView('${l.target}')">${l.label}</button>`).join("");
       if (view === "quiz") renderQuiz();
       if (view === "story") renderStory();
-      if (view === "map") { buildSingleMap(); resizeCanvas(singleCanvas, tickSingle); }
+      if (view === "map") { expandedSet.add(currentIdx); buildSingleMap(); resizeCanvas(singleCanvas, tickSingle); }
       if (view === "global") { buildGlobalMap(); resizeCanvas(globalCanvas, tickGlobal); }
       if (view === "list") renderList();
       if (view === "domain") renderDomainList();
@@ -869,18 +878,16 @@
         .sort((a, b) => sortMode === "popular" ? netScore(b.c) - netScore(a.c) : b.c.created_at.localeCompare(a.c.created_at));
 
       document.getElementById("ckList").innerHTML = items.map(({ c, idx }) => `
-        <div class="ck-item">
-          <div style="display:flex; justify-content:space-between;"><span class="badge badge-type">${c.synapse_type}</span><span style="color:var(--muted); font-size:0.78rem;">${c.created_at}</span></div>
-          <div class="ck-item-title">${getNodeDisp(c.a)} — ★ ${getNodeDisp(c.m)} — ${getNodeDisp(c.b)}</div>
-          <div style="font-weight:700; color:#bae6fd; font-size:0.9rem;">⚡ ${c.hook || c.hint}</div>
-          <div class="ck-item-story">${c.story}</div>
-          <div class="ck-item-foot">
-            <div style="display:flex; gap:6px;">
-              <button class="btn-secondary" onclick="voteCard(${idx},'like')">👍 ${c.reactions.likes}</button>
-              <button class="btn-secondary" onclick="voteCard(${idx},'dislike')">👎 ${c.reactions.dislikes}</button>
-              <button class="btn-secondary" onclick="toggleVault(${idx})">${vaultIds.has(c.id) ? "✅" : "🗄️"}</button>
-            </div>
-            <button class="btn-primary" onclick="currentIdx=${idx}; switchView('story');">열기 →</button>
+        <div class="ck-item" onclick="currentIdx=${idx}; switchView('story');" style="cursor:pointer;">
+          <div class="ck-row-main">
+            <span class="badge badge-type" style="flex-shrink:0;">${c.synapse_type}</span>
+            <span class="ck-item-title">${getNodeDisp(c.a)} — ★ ${getNodeDisp(c.m)} — ${getNodeDisp(c.b)}</span>
+            <span class="ck-item-hook">⚡ ${c.hook || c.hint}</span>
+          </div>
+          <div class="ck-item-foot" onclick="event.stopPropagation();">
+            <button class="btn-secondary" style="padding:4px 8px; font-size:0.75rem;" onclick="voteCard(${idx},'like')">👍 ${c.reactions.likes}</button>
+            <button class="btn-secondary" style="padding:4px 8px; font-size:0.75rem;" onclick="toggleVault(${idx})">${vaultIds.has(c.id) ? "✅" : "🗄️"}</button>
+            <button class="btn-primary" style="padding:4px 9px; font-size:0.75rem;" onclick="currentIdx=${idx}; switchView('story');">열기</button>
           </div>
         </div>
       `).join("");
@@ -1015,7 +1022,10 @@
         reactions: { likes: 0, dislikes: 0, userVote: null }, comments: [], reward: { points: 30, ref_bonus: 0 }
       });
       currentIdx = ckData.length - 1;
-      recalculateUsers(); saveState(); closeModal("addModal"); switchView("story"); toast("⚡ 새 CK가 등록·저장되었습니다!");
+      expandedSet.add(currentIdx);
+      buildSingleMap();
+      buildGlobalMap();
+      recalculateUsers(); saveState(); closeModal("addModal"); switchView("story"); toast("⚡ 새 CK가 등록·지도에 동기화되었습니다!");
     }
 
     const singleCanvas = document.getElementById("singleCanvas"), sCtx = singleCanvas.getContext("2d");
@@ -1105,10 +1115,28 @@
       });
       sEdges.forEach(e=>{const a=sNodes.find(n=>n.id===e.a),b=sNodes.find(n=>n.id===e.b);if(!a||!b)return;sCtx.beginPath();sCtx.moveTo(a.x,a.y);sCtx.lineTo(b.x,b.y);sCtx.strokeStyle=e.col;sCtx.lineWidth=e.idx===hoveredCkIdx?5.5:3.5;sCtx.stroke();});
       sNodes.forEach(n=>{
-        sCtx.beginPath();sCtx.arc(n.x,n.y,n.isTransfer?19:13,0,Math.PI*2);sCtx.fillStyle=n.isTransfer?"#fbbf24":"#0b0f19";sCtx.fill();sCtx.lineWidth=n.pinned?4.5:3;sCtx.strokeStyle=n.pinned?"#ffffff":n.col;sCtx.stroke();
-        if(n.hidden>0){sCtx.fillStyle="#fbbf24";sCtx.font="800 11px sans-serif";sCtx.fillText(`+${n.hidden} ↗`,n.x+16,n.y-14);}
-        if(n.pinned){sCtx.fillStyle="#ffffff";sCtx.font="800 10px sans-serif";sCtx.fillText("📌",n.x-22,n.y-14);}
-        sCtx.fillStyle="#f8fafc";sCtx.font="700 12px sans-serif";sCtx.textAlign="center";sCtx.fillText(getNodeDisp(n.id),n.x,n.y+32);
+        const totalCnt = cardsForNode(n.id).length;
+        const r = n.isTransfer ? 22 : 16;
+        sCtx.beginPath(); sCtx.arc(n.x, n.y, r, 0, Math.PI*2);
+        sCtx.fillStyle = n.isTransfer ? "#fbbf24" : "#131a2a"; sCtx.fill();
+        sCtx.lineWidth = n.pinned ? 4.5 : 3; sCtx.strokeStyle = n.pinned ? "#ffffff" : n.col; sCtx.stroke();
+        sCtx.fillStyle = n.isTransfer ? "#0b0f19" : "#f8fafc";
+        sCtx.font = "900 11px sans-serif"; sCtx.textAlign = "center"; sCtx.textBaseline = "middle";
+        sCtx.fillText(`${totalCnt}건`, n.x, n.y);
+        sCtx.textBaseline = "alphabetic";
+        if (n.hidden > 0) {
+          sCtx.fillStyle = "#0b0f19"; sCtx.fillRect(n.x + 12, n.y - 30, 44, 18);
+          sCtx.fillStyle = "#fbbf24"; sCtx.font = "900 11px sans-serif"; sCtx.textAlign = "left";
+          sCtx.fillText(`+${n.hidden} ↗`, n.x + 15, n.y - 17);
+        }
+        if (n.pinned) { sCtx.fillStyle = "#ffffff"; sCtx.font = "800 11px sans-serif"; sCtx.textAlign = "center"; sCtx.fillText("📌", n.x - 22, n.y - 14); }
+        const lbl = getNodeDisp(n.id);
+        sCtx.font = "800 13px sans-serif"; sCtx.textAlign = "center";
+        const tw = sCtx.measureText(lbl).width + 14;
+        const lx = n.x - tw/2, ly = n.y + r + 5;
+        sCtx.fillStyle = "rgba(11,15,25,0.9)"; sCtx.fillRect(lx, ly, tw, 22);
+        sCtx.strokeStyle = "rgba(148,163,184,0.5)"; sCtx.lineWidth = 1; sCtx.strokeRect(lx, ly, tw, 22);
+        sCtx.fillStyle = "#f8fafc"; sCtx.fillText(lbl, n.x, ly + 15);
       });
       loopId = requestAnimationFrame(tickSingle);
     }
@@ -1117,9 +1145,23 @@
       gCtx.clearRect(0,0,globalCanvas.width,globalCanvas.height);
       gEdges.forEach(e=>{const a=gNodes.find(n=>n.id===e.a),b=gNodes.find(n=>n.id===e.b);if(!a||!b)return;gCtx.beginPath();gCtx.moveTo(a.x,a.y);gCtx.lineTo(b.x,b.y);gCtx.strokeStyle=e.col;gCtx.lineWidth=2;gCtx.stroke();});
       gNodes.forEach(n=>{
-        const r=n.count>=2?18:11;gCtx.beginPath();gCtx.arc(n.x,n.y,r,0,Math.PI*2);gCtx.fillStyle=n.count>=2?"#fbbf24":"#38bdf8";gCtx.fill();
-        if(n.pinned){gCtx.lineWidth=3.5;gCtx.strokeStyle="#ffffff";gCtx.stroke();}
-        gCtx.fillStyle="#f8fafc";gCtx.font="700 11px sans-serif";gCtx.textAlign="center";gCtx.fillText(getNodeDisp(n.id),n.x,n.y+r+14);
+        const r = n.count >= 2 ? 22 : 16;
+        gCtx.beginPath(); gCtx.arc(n.x, n.y, r, 0, Math.PI*2);
+        gCtx.fillStyle = n.count >= 2 ? "#fbbf24" : "#38bdf8"; gCtx.fill();
+        if (n.pinned) { gCtx.lineWidth = 3.5; gCtx.strokeStyle = "#ffffff"; gCtx.stroke(); }
+        // CK count inside node
+        gCtx.fillStyle = "#0b0f19"; gCtx.font = "900 12px sans-serif"; gCtx.textAlign = "center"; gCtx.textBaseline = "middle";
+        gCtx.fillText(`${n.count}건`, n.x, n.y);
+        gCtx.textBaseline = "alphabetic";
+        // Label pill below node for high contrast
+        const lbl = getNodeDisp(n.id);
+        gCtx.font = "700 12px sans-serif";
+        const tw = gCtx.measureText(lbl).width + 12;
+        const lx = n.x - tw/2, ly = n.y + r + 5;
+        gCtx.fillStyle = "rgba(11,15,25,0.88)";
+        gCtx.fillRect(lx, ly, tw, 20);
+        gCtx.strokeStyle = "rgba(148,163,184,0.45)"; gCtx.lineWidth = 1; gCtx.strokeRect(lx, ly, tw, 20);
+        gCtx.fillStyle = "#f8fafc"; gCtx.fillText(lbl, n.x, ly + 14);
       });
       loopId = requestAnimationFrame(tickGlobal);
     }
