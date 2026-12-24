@@ -432,6 +432,62 @@
         }
       },
       "wiki": "https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%88%98%EB%B4%89"
+    },
+    "node_custom_1798125501364_M": {
+      "id": "node_custom_1798125501364_M",
+      "origin_lang": "ko",
+      "disambiguation": "사용자 추가 개념",
+      "aliases": [
+        "wind"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "wind"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/wind"
+    },
+    "node_custom_1798125552047_B": {
+      "id": "node_custom_1798125552047_B",
+      "origin_lang": "ko",
+      "disambiguation": "사용자 추가 개념",
+      "aliases": [
+        "golf"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "golf"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/golf"
+    },
+    "node_custom_1798125933231_M": {
+      "id": "node_custom_1798125933231_M",
+      "origin_lang": "ko",
+      "disambiguation": "사용자 추가 개념",
+      "aliases": [
+        "Folkswagen"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "Folkswagen"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/Folkswagen"
+    },
+    "node_custom_1798125984648_M": {
+      "id": "node_custom_1798125984648_M",
+      "origin_lang": "ko",
+      "disambiguation": "사용자 추가 개념",
+      "aliases": [
+        "폭스바겐"
+      ],
+      "labels": {
+        "ko": {
+          "disp": "폭스바겐"
+        }
+      },
+      "wiki": "https://ko.wikipedia.org/wiki/%ED%8F%AD%EC%8A%A4%EB%B0%94%EA%B2%90"
     }
   },
   "ckData": [
@@ -698,6 +754,29 @@
       "reward": {
         "points": 30,
         "ref_bonus": 10
+      }
+    },
+    {
+      "id": "ck_012",
+      "created_at": "2026-12-24",
+      "author": "나(탐험가)",
+      "a": "node_car",
+      "m": "node_custom_1798125984648_M",
+      "b": "node_custom_1798125552047_B",
+      "hook": "폭스바겐 골프 자동차와 골프는 관련없다.",
+      "synapse_type": "자유 연결",
+      "hint": "직접 등록한 연결",
+      "story": "독일 폭스바겐 골프 자동차는 1974년 기존의 인기모델 비틀의 후속 모델로 개발된 해치백 스타일의 컴팩트카이지요. 하지만 스포츠 골프와는 아무런 연관이 없어요^^ 독일어로 멕시코만 해류를 걸프스트림( Golfstrom )에서 유래되었다네요.",
+      "ref": "사용자 등록",
+      "reactions": {
+        "likes": 0,
+        "dislikes": 0,
+        "userVote": null
+      },
+      "comments": [],
+      "reward": {
+        "points": 30,
+        "ref_bonus": 0
       }
     }
   ]
