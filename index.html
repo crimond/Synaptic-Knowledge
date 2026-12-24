@@ -781,23 +781,39 @@
     }
 
     function renderQuiz() {
+      if (typeof quizFlipTimer !== "undefined" && quizFlipTimer) { clearTimeout(quizFlipTimer); quizFlipTimer = null; }
+      const card = document.getElementById("quizFlipCard");
+      if (card) card.classList.remove("flipped");
       const c = ckData[currentIdx];
       document.getElementById("quizCounter").textContent = `${currentIdx + 1} / ${ckData.length}`;
       document.getElementById("quizA").textContent = getNodeDisp(c.a);
       document.getElementById("quizB").textContent = getNodeDisp(c.b);
       document.getElementById("quizBlank").textContent = "?";
-      document.getElementById("quizHint").textContent = `힌트: ${c.hint}`;
-      document.getElementById("quizFeedback").textContent = "";
-      const ans = getNodeDisp(c.m);
-      const others = ckData.filter((_, i) => i !== currentIdx).map(x => getNodeDisp(x.m)).slice(0, 3);
-      const opts = [ans, ...others].sort(() => Math.random() - 0.5);
-      document.getElementById("quizChoices").innerHTML = opts.map(o => `<button class="choice-btn" onclick="checkQuiz('${o.replace(/'/g,"\\'")}', this)">${o}</button>`).join("");
+      const hintEl = document.getElementById("quizHint");
+      hintEl.textContent = `💡 힌트: ${c.hint}`;
+      hintEl.classList.remove("show");
+      const hintBtn = document.getElementById("btnShowHint");
+      if (hintBtn) hintBtn.textContent = "💡 힌트 보기";
+      document.getElementById("quizBackAnswer").textContent = `${getNodeDisp(c.a)} — ★ ${getNodeDisp(c.m)} — ${getNodeDisp(c.b)}`;
+      document.getElementById("quizBackHook").textContent = c.hook || c.hint;
     }
-    function checkQuiz(choice, btn) {
-      const ans = getNodeDisp(ckData[currentIdx].m);
-      document.getElementById("quizBlank").textContent = ans;
-      if (choice === ans) { btn.classList.add("correct"); document.getElementById("quizFeedback").innerHTML = `<span style="color:var(--green)">정답!</span>`; }
-      else { btn.classList.add("wrong"); document.getElementById("quizFeedback").innerHTML = `<span style="color:var(--rose)">정답은 '${ans}'입니다.</span>`; }
+    let quizFlipTimer = null;
+    function toggleQuizHint() {
+      const hintEl = document.getElementById("quizHint");
+      const hintBtn = document.getElementById("btnShowHint");
+      const isShown = hintEl.classList.toggle("show");
+      if (hintBtn) hintBtn.textContent = isShown ? "🙈 힌트 숨기기" : "💡 힌트 보기";
+    }
+    function flipQuizToStory() {
+      const card = document.getElementById("quizFlipCard");
+      if (!card) { switchView("story"); return; }
+      if (card.classList.contains("flipped")) { switchView("story"); return; }
+      card.classList.add("flipped");
+      if (quizFlipTimer) clearTimeout(quizFlipTimer);
+      quizFlipTimer = setTimeout(() => {
+        card.classList.remove("flipped");
+        switchView("story");
+      }, 620);
     }
 
     function renderStory() {
