@@ -322,6 +322,7 @@
         <span style="font-size:0.74rem; color:var(--muted); display:none;" id="sessionUserLabel">게스트</span>
         <button class="btn-secondary" onclick="openIntro()" style="padding:5px 8px; font-size:0.75rem;">오늘의 퀴즈</button>
         <button class="btn-secondary" onclick="resetLocalData()" style="padding:5px 8px; font-size:0.75rem;" title="저장된 브라우저 데이터 초기화">초기화</button>
+        <button class="btn-secondary" onclick="exportDataJson()" style="padding:5px 8px; font-size:0.75rem;" title="현재 노드·CK 데이터를 data.json으로 다운로드">JSON 저장</button>
       </div>
     </div>
 
@@ -637,6 +638,25 @@
 
   <script>
     let splashTimer = null;
+
+    function exportDataJson() {
+      const payload = {
+        version: "0.6.3",
+        nodeRegistry,
+        ckData
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "data.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast("💾 data.json 파일이 다운로드되었습니다.");
+    }
+
     function hideSplash() {
       const el = document.getElementById("splashOverlay");
       if (!el) return;
