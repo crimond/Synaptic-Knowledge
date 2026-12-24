@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>연지 v0.5.8 · Connecting Knowledge</title>
+  <title>연지 v0.5.9 · Connecting Knowledge</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -243,7 +243,7 @@
     <div class="brand">
       <div class="brand-dot"></div>
       <h1>연지</h1>
-      <span>v0.5.8</span>
+      <span>v0.5.9</span>
     </div>
     <div class="nav-controls">
       <div class="tab-group">
@@ -568,7 +568,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "yeonji_ck_state_v0_5_8";
+    const STORAGE_KEY = "yeonji_ck_state_v0_5_9";
     const wikiUrl = (n) => `https://ko.wikipedia.org/wiki/${encodeURIComponent(n)}`;
     const lineColors = ["#38bdf8", "#34d399", "#fb7185", "#a78bfa", "#fbbf24", "#2dd4bf", "#f97316", "#22d3ee"];
 
@@ -762,7 +762,7 @@
       document.getElementById("routeLinks").innerHTML = `<span class="route-label">이동:</span>` + (routeMap[view] || []).map(l => `<button class="btn-secondary" onclick="switchView('${l.target}')">${l.label}</button>`).join("");
       if (view === "quiz") renderQuiz();
       if (view === "story") renderStory();
-      if (view === "map") { expandedSet.add(currentIdx); buildSingleMap(); resizeCanvas(singleCanvas, tickSingle); }
+      if (view === "map") { if (!preserveExpandedOnNextMap) { expandedSet = new Set([currentIdx]); } preserveExpandedOnNextMap = false; buildSingleMap(); resizeCanvas(singleCanvas, tickSingle); }
       if (view === "global") { buildGlobalMap(); resizeCanvas(globalCanvas, tickGlobal); }
       if (view === "list") renderList();
       if (view === "domain") renderDomainList();
@@ -904,10 +904,11 @@
       renderDomainList();
     }
     function openDomainInList(nodeId) { filterNodeId = nodeId; switchView("list"); toast(`${getNodeDisp(nodeId)} 연결 CK 리스트로 이동`); }
+    let preserveExpandedOnNextMap = false;
     function openDomainInMap(nodeId) {
       const idxs = cardsForNode(nodeId);
       if (!idxs.length) return;
-      currentIdx = idxs[0]; expandedSet = new Set(idxs); switchView("map");
+      currentIdx = idxs[0]; expandedSet = new Set(idxs); preserveExpandedOnNextMap = true; switchView("map");
       toast(`${getNodeDisp(nodeId)} 연결 지도뷰로 이동`);
     }
     function renderDomainList() {
@@ -1026,7 +1027,7 @@
         reactions: { likes: 0, dislikes: 0, userVote: null }, comments: [], reward: { points: 30, ref_bonus: 0 }
       });
       currentIdx = ckData.length - 1;
-      expandedSet.add(currentIdx);
+      expandedSet = new Set([currentIdx]);
       buildSingleMap();
       buildGlobalMap();
       recalculateUsers(); saveState(); closeModal("addModal"); switchView("story"); toast("⚡ 새 CK가 등록·지도에 동기화되었습니다!");
