@@ -642,6 +642,10 @@
   <script>
     let splashTimer = null;
     let editingCkId = null; // null이면 새 등록 모드, 값이 있으면 수정 모드
+
+    window.startEditCk = startEditCk;
+    window.deleteCk = deleteCk;
+    window.cancelEditCk = cancelEditCk;
     
     function exportDataJson() {
       const payload = {
