@@ -383,6 +383,8 @@
           <div class="reaction-bar">
             <button class="btn-secondary" onclick="voteCard(currentIdx, 'like')">👍 좋아요 <span id="likeCount">0</span></button>
             <button class="btn-secondary" onclick="voteCard(currentIdx, 'dislike')">👎 별로 <span id="dislikeCount">0</span></button>
+            <button class="btn-secondary" onclick="startEditCk('${ck.id}')" style="padding:4px 8px; font-size:0.75rem;">수정</button>
+            <button class="btn-secondary" onclick="deleteCk('${ck.id}')" style="padding:4px 8px; font-size:0.75rem; color:#d9534f;">삭제</button>  
             <button class="btn-secondary" id="btnVault" onclick="toggleVault(currentIdx)">🗄️ 창고에 담기</button>
             <button class="btn-secondary" onclick="switchView('map')">🗺️ 지도뷰로</button>
             <button class="btn-secondary" onclick="switchView('list')">📋 리스트뷰로</button>
@@ -614,6 +616,7 @@
         <div class="char-counter" id="storyCounter">0 / 160자 권장 (최대 280자)</div>
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" id="ckCancelEditBtn" class="btn-secondary" onclick="cancelEditCk()" style="display:none;">수정 취소</button>  
         <button class="btn-secondary" onclick="closeModal('addModal')">취소</button>
         <button class="btn-primary" onclick="submitCard()">등록하기</button>
       </div>
@@ -638,7 +641,8 @@
 
   <script>
     let splashTimer = null;
-
+    let editingCkId = null; // null이면 새 등록 모드, 값이 있으면 수정 모드
+    
     function exportDataJson() {
       const payload = {
         version: "0.6.3",
@@ -1142,6 +1146,29 @@
       const story = document.getElementById("inStory").value.trim();
       if (!a || !m || !b || !story) return alert("A, M, B 노드와 스토리를 입력하세요.");
       const hookInput = document.getElementById("inHook").value.trim();
+
+      if (editingCkId) {
+        const idx = ckData.findIndex(item => item.id === editingCkId);
+        if (idx !== -1) {
+          ckData[idx] = {
+            ...ckData[idx],
+            hook,
+            a: nodeAId,
+            m: nodeMId,
+            b: nodeBId,
+            synapse_type: type,
+            hint,
+            story,
+            ref
+          };
+        }
+        saveState();
+        recalculateUsers();
+        cancelEditCk();
+        toast("✅ CK가 수정되었습니다.");
+        return;
+      }
+
       ckData.push({
         id: `ck_${String(ckData.length+1).padStart(3,"0")}`, created_at: new Date().toISOString().slice(0,10), author: currentUser?.nick || "나(탐험가)",
         a, m, b, hook: hookInput || `${getNodeDisp(a)}와 ${getNodeDisp(b)}를 잇는 ${getNodeDisp(m)}`,
@@ -1364,6 +1391,68 @@
       document.getElementById("globalInspector").innerHTML = `<strong>${getNodeDisp(hit.id)}</strong><br/><span style="color:var(--muted)">${getNodeSense(hit.id)}</span><br/><br/>` +
         idxs.map(i=>`<div style="margin-bottom:6px;"><button class="btn-secondary" onclick="currentIdx=${i};switchView('story');">${getNodeDisp(ckData[i].a)}—${getNodeDisp(ckData[i].m)}—${getNodeDisp(ckData[i].b)} →</button></div>`).join("");
     });
+
+    // 수정 모드 진입: 기존 등록 폼에 값을 채우고 등록 뷰로 이동
+    function startEditCk(id) {
+      const ck = ckData.find(item => item.id === id);
+      if (!ck) return;
+
+      editingCkId = id;
+
+      // 등록 폼 입력 ID는 현재 index.html의 실제 input ID에 맞춰 주세요
+      document.getElementById("ckHook").value = ck.hook || "";
+      document.getElementById("ckNodeA").value = nodeRegistry[ck.a]?.labels?.ko?.disp || ck.a;
+      document.getElementById("ckNodeM").value = nodeRegistry[ck.m]?.labels?.ko?.disp || ck.m;
+      document.getElementById("ckNodeB").value = nodeRegistry[ck.b]?.labels?.ko?.disp || ck.b;
+      document.getElementById("ckType").value = ck.synapse_type || "";
+      document.getElementById("ckHint").value = ck.hint || "";
+      document.getElementById("ckStory").value = ck.story || "";
+      document.getElementById("ckRef").value = ck.ref || "";
+
+      // 등록 버튼 문구 변경
+      const submitBtn = document.getElementById("ckSubmitBtn");
+      if (submitBtn) submitBtn.textContent = "수정 완료";
+
+      const cancelBtn = document.getElementById("ckCancelEditBtn");
+      if (cancelBtn) cancelBtn.style.display = "inline-block";
+
+      switchView("register"); // 현재 앱의 등록 탭/뷰 이름에 맞게 조정
+      toast(`✏️ '${ck.id}' 수정 모드입니다.`);
+    }
+
+    // 수정 취소
+    function cancelEditCk() {
+      editingCkId = null;
+      const form = document.getElementById("ckForm");
+      if (form) form.reset();
+
+      const submitBtn = document.getElementById("ckSubmitBtn");
+      if (submitBtn) submitBtn.textContent = "CK 등록";
+
+      const cancelBtn = document.getElementById("ckCancelEditBtn");
+      if (cancelBtn) cancelBtn.style.display = "none";
+    }
+
+    // 삭제
+    function deleteCk(id) {
+      const ck = ckData.find(item => item.id === id);
+      if (!ck) return;
+
+      if (!confirm(`정말 '${ck.hook}' CK를 삭제할까요?\n(연결된 노드는 안전을 위해 유지됩니다.)`)) {
+        return;
+      }
+
+      ckData = ckData.filter(item => item.id !== id);
+      if (editingCkId === id) cancelEditCk();
+
+      saveState();
+      recalculateUsers();
+      // 현재 열려있는 목록/상세 화면 재렌더링
+      if (typeof renderList === "function") renderList();
+      if (typeof renderIntro === "function") renderIntro();
+      toast(`🗑️ '${id}' 삭제 완료 (변경 사항 저장은 'JSON 저장' 클릭)`);
+    }
+
 
     // Boot
 
