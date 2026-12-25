@@ -646,7 +646,51 @@
     window.startEditCk = startEditCk;
     window.deleteCk = deleteCk;
     window.cancelEditCk = cancelEditCk;
+
+    // 수정 모드 진입: 기존 등록 폼에 값을 채우고 등록 뷰로 이동
+    function startEditCk(id) {
+      const ck = ckData.find(item => item.id === id);
+      if (!ck) return;
+
+      editingCkId = id;
+
+      // 등록 폼 입력 ID는 현재 index.html의 실제 input ID에 맞춰 주세요
+      document.getElementById("ckHook").value = ck.hook || "";
+      document.getElementById("ckNodeA").value = nodeRegistry[ck.a]?.labels?.ko?.disp || ck.a;
+      document.getElementById("ckNodeM").value = nodeRegistry[ck.m]?.labels?.ko?.disp || ck.m;
+      document.getElementById("ckNodeB").value = nodeRegistry[ck.b]?.labels?.ko?.disp || ck.b;
+      document.getElementById("ckType").value = ck.synapse_type || "";
+      document.getElementById("ckHint").value = ck.hint || "";
+      document.getElementById("ckStory").value = ck.story || "";
+      document.getElementById("ckRef").value = ck.ref || "";
+
+      // 등록 버튼 문구 변경
+      const submitBtn = document.getElementById("ckSubmitBtn");
+      if (submitBtn) submitBtn.textContent = "수정 완료";
+
+      const cancelBtn = document.getElementById("ckCancelEditBtn");
+      if (cancelBtn) cancelBtn.style.display = "inline-block";
+
+      switchView("register"); // 현재 앱의 등록 탭/뷰 이름에 맞게 조정
+      toast(`✏️ '${ck.id}' 수정 모드입니다.`);
+    }
+
+    // 수정 취소
+    function cancelEditCk() {
+      editingCkId = null;
+      const form = document.getElementById("ckForm");
+      if (form) form.reset();
+
+      const submitBtn = document.getElementById("ckSubmitBtn");
+      if (submitBtn) submitBtn.textContent = "CK 등록";
+
+      const cancelBtn = document.getElementById("ckCancelEditBtn");
+      if (cancelBtn) cancelBtn.style.display = "none";
+    }
     
+
+
+
     function exportDataJson() {
       const payload = {
         version: "0.6.3",
@@ -1396,46 +1440,6 @@
         idxs.map(i=>`<div style="margin-bottom:6px;"><button class="btn-secondary" onclick="currentIdx=${i};switchView('story');">${getNodeDisp(ckData[i].a)}—${getNodeDisp(ckData[i].m)}—${getNodeDisp(ckData[i].b)} →</button></div>`).join("");
     });
 
-    // 수정 모드 진입: 기존 등록 폼에 값을 채우고 등록 뷰로 이동
-    function startEditCk(id) {
-      const ck = ckData.find(item => item.id === id);
-      if (!ck) return;
-
-      editingCkId = id;
-
-      // 등록 폼 입력 ID는 현재 index.html의 실제 input ID에 맞춰 주세요
-      document.getElementById("ckHook").value = ck.hook || "";
-      document.getElementById("ckNodeA").value = nodeRegistry[ck.a]?.labels?.ko?.disp || ck.a;
-      document.getElementById("ckNodeM").value = nodeRegistry[ck.m]?.labels?.ko?.disp || ck.m;
-      document.getElementById("ckNodeB").value = nodeRegistry[ck.b]?.labels?.ko?.disp || ck.b;
-      document.getElementById("ckType").value = ck.synapse_type || "";
-      document.getElementById("ckHint").value = ck.hint || "";
-      document.getElementById("ckStory").value = ck.story || "";
-      document.getElementById("ckRef").value = ck.ref || "";
-
-      // 등록 버튼 문구 변경
-      const submitBtn = document.getElementById("ckSubmitBtn");
-      if (submitBtn) submitBtn.textContent = "수정 완료";
-
-      const cancelBtn = document.getElementById("ckCancelEditBtn");
-      if (cancelBtn) cancelBtn.style.display = "inline-block";
-
-      switchView("register"); // 현재 앱의 등록 탭/뷰 이름에 맞게 조정
-      toast(`✏️ '${ck.id}' 수정 모드입니다.`);
-    }
-
-    // 수정 취소
-    function cancelEditCk() {
-      editingCkId = null;
-      const form = document.getElementById("ckForm");
-      if (form) form.reset();
-
-      const submitBtn = document.getElementById("ckSubmitBtn");
-      if (submitBtn) submitBtn.textContent = "CK 등록";
-
-      const cancelBtn = document.getElementById("ckCancelEditBtn");
-      if (cancelBtn) cancelBtn.style.display = "none";
-    }
 
     // 삭제
     function deleteCk(id) {
