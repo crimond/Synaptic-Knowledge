@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>연지 v0.6.3 · Connecting Knowledge</title>
+  <title>연지 v0.7.5 · Connecting Knowledge</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -290,7 +290,7 @@
     <div class="brand">
       <div class="brand-dot"></div>
       <h1>연지</h1>
-      <span>v0.6.3</span>
+      <span>v0.7.5</span>
     </div>
     <div class="nav-controls">
       <div class="tab-group">
@@ -383,8 +383,8 @@
           <div class="reaction-bar">
             <button class="btn-secondary" onclick="voteCard(currentIdx, 'like')">👍 좋아요 <span id="likeCount">0</span></button>
             <button class="btn-secondary" onclick="voteCard(currentIdx, 'dislike')">👎 별로 <span id="dislikeCount">0</span></button>
-            <button class="btn-secondary" onclick="startEditCk('${ck.id}')" style="padding:4px 8px; font-size:0.75rem;">수정</button>
-            <button class="btn-secondary" onclick="deleteCk('${ck.id}')" style="padding:4px 8px; font-size:0.75rem; color:#d9534f;">삭제</button>  
+            <button class="btn-secondary" id="storyEditBtn" style="padding:4px 8px; font-size:0.75rem;">수정</button>
+            <button class="btn-secondary" id="storyDeleteBtn" style="padding:4px 8px; font-size:0.75rem; color:#d9534f;">삭제</button>
             <button class="btn-secondary" id="btnVault" onclick="toggleVault(currentIdx)">🗄️ 창고에 담기</button>
             <button class="btn-secondary" onclick="switchView('map')">🗺️ 지도뷰로</button>
             <button class="btn-secondary" onclick="switchView('list')">📋 리스트뷰로</button>
@@ -584,10 +584,10 @@
     </section>
   </main>
 
-  <!-- Add CK Modal -->
+  <!-- Add / Edit CK Modal -->
   <div class="modal-backdrop" id="addModal">
     <div class="modal">
-      <h2 style="font-size:1.1rem; margin-bottom:12px;">+ 새 연결지식(CK) 등록 (중의어 검색·선택)</h2>
+      <h2 id="addModalTitle" style="font-size:1.1rem; margin-bottom:12px;">+ 새 연결지식(CK) 등록 (중의어 검색·선택)</h2>
       <div class="field">
         <label>출발 노드 (A) 검색</label>
         <input type="text" id="inA" placeholder="예: 차, 인천, 정" oninput="renderCandidates('A')" />
@@ -616,9 +616,9 @@
         <div class="char-counter" id="storyCounter">0 / 160자 권장 (최대 280자)</div>
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" id="ckCancelEditBtn" class="btn-secondary" onclick="cancelEditCk()" style="display:none;">수정 취소</button>  
-        <button class="btn-secondary" onclick="closeModal('addModal')">취소</button>
-        <button class="btn-primary" onclick="submitCard()">등록하기</button>
+        <button type="button" id="ckCancelEditBtn" class="btn-secondary" onclick="cancelEditCk(); closeModal('addModal');" style="display:none;">수정 취소</button>
+        <button class="btn-secondary" onclick="cancelEditCk(); closeModal('addModal');">취소</button>
+        <button class="btn-primary" id="addModalSubmitBtn" onclick="submitCard()">등록하기</button>
       </div>
     </div>
   </div>
@@ -647,53 +647,60 @@
     window.deleteCk = deleteCk;
     window.cancelEditCk = cancelEditCk;
 
-    // 수정 모드 진입: 기존 등록 폼에 값을 채우고 등록 뷰로 이동
     function startEditCk(id) {
-      const ck = ckData.find(item => item.id === id);
-      if (!ck) return;
+      const idx = ckData.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      const ck = ckData[idx];
 
       editingCkId = id;
+      currentIdx = idx;
+      pickedNodes = { A: ck.a, M: ck.m, B: ck.b };
 
-      // 등록 폼 입력 ID는 현재 index.html의 실제 input ID에 맞춰 주세요
-      document.getElementById("ckHook").value = ck.hook || "";
-      document.getElementById("ckNodeA").value = nodeRegistry[ck.a]?.labels?.ko?.disp || ck.a;
-      document.getElementById("ckNodeM").value = nodeRegistry[ck.m]?.labels?.ko?.disp || ck.m;
-      document.getElementById("ckNodeB").value = nodeRegistry[ck.b]?.labels?.ko?.disp || ck.b;
-      document.getElementById("ckType").value = ck.synapse_type || "";
-      document.getElementById("ckHint").value = ck.hint || "";
-      document.getElementById("ckStory").value = ck.story || "";
-      document.getElementById("ckRef").value = ck.ref || "";
+      document.getElementById("inA").value = getNodeDisp(ck.a);
+      document.getElementById("inM").value = getNodeDisp(ck.m);
+      document.getElementById("inB").value = getNodeDisp(ck.b);
+      document.getElementById("inType").value = ck.synapse_type || "";
+      document.getElementById("inHook").value = ck.hook || "";
+      document.getElementById("inHint").value = ck.hint || "";
+      document.getElementById("inStory").value = ck.story || "";
 
-      // 등록 버튼 문구 변경
-      const submitBtn = document.getElementById("ckSubmitBtn");
+      ["A", "M", "B"].forEach(k => renderCandidates(k));
+      updateCounters();
+
+      const titleEl = document.getElementById("addModalTitle");
+      if (titleEl) titleEl.textContent = `✏️ CK 수정 (${ck.id})`;
+      const submitBtn = document.getElementById("addModalSubmitBtn");
       if (submitBtn) submitBtn.textContent = "수정 완료";
-
       const cancelBtn = document.getElementById("ckCancelEditBtn");
       if (cancelBtn) cancelBtn.style.display = "inline-block";
 
-      switchView("register"); // 현재 앱의 등록 탭/뷰 이름에 맞게 조정
+      document.getElementById("addModal").classList.add("open");
       toast(`✏️ '${ck.id}' 수정 모드입니다.`);
     }
 
-    // 수정 취소
     function cancelEditCk() {
       editingCkId = null;
-      const form = document.getElementById("ckForm");
-      if (form) form.reset();
+      pickedNodes = { A: null, M: null, B: null };
+      ["inA", "inM", "inB", "inType", "inHook", "inHint", "inStory"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      ["candA", "candM", "candB"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = "";
+      });
 
-      const submitBtn = document.getElementById("ckSubmitBtn");
-      if (submitBtn) submitBtn.textContent = "CK 등록";
-
+      const titleEl = document.getElementById("addModalTitle");
+      if (titleEl) titleEl.textContent = "+ 새 연결지식(CK) 등록 (중의어 검색·선택)";
+      const submitBtn = document.getElementById("addModalSubmitBtn");
+      if (submitBtn) submitBtn.textContent = "등록하기";
       const cancelBtn = document.getElementById("ckCancelEditBtn");
       if (cancelBtn) cancelBtn.style.display = "none";
     }
-    
-
-
 
     function exportDataJson() {
       const payload = {
-        version: "0.6.3",
+        version: "0.7.5",
         nodeRegistry,
         ckData
       };
@@ -727,7 +734,7 @@
       splashTimer = setTimeout(hideSplash, 1100);
     });
 
-    const STORAGE_KEY = "yeonji_ck_state_v0_6_3";
+    const STORAGE_KEY = "yeonji_ck_state_v0_7_5";
     const wikiUrl = (n) => `https://ko.wikipedia.org/wiki/${encodeURIComponent(n)}`;
     const lineColors = ["#38bdf8", "#34d399", "#fb7185", "#a78bfa", "#fbbf24", "#2dd4bf", "#f97316", "#22d3ee"];
 
@@ -882,6 +889,7 @@
       const card = document.getElementById("introFlipCard");
       if (card) card.classList.remove("flipped");
       const c = ckData[introIdx] || ckData[0];
+      if (!c) return;
       document.getElementById("introA").textContent = getNodeDisp(c.a);
       document.getElementById("introB").textContent = getNodeDisp(c.b);
       document.getElementById("introBlank").textContent = "?";
@@ -926,14 +934,16 @@
       if (view === "vault") renderVault();
       if (view === "hof") renderHof();
     }
-    function prevCard() { currentIdx = (currentIdx - 1 + ckData.length) % ckData.length; refreshActive(); }
-    function nextCard() { currentIdx = (currentIdx + 1) % ckData.length; refreshActive(); }
+    function prevCard() { if (!ckData.length) return; currentIdx = (currentIdx - 1 + ckData.length) % ckData.length; refreshActive(); }
+    function nextCard() { if (!ckData.length) return; currentIdx = (currentIdx + 1) % ckData.length; refreshActive(); }
     function refreshActive() {
       const v = document.querySelector(".view-section.active")?.id?.replace("view-", "");
       if (v === "quiz") renderQuiz();
       if (v === "story") renderStory();
       if (v === "list") renderList();
       if (v === "domain") renderDomainList();
+      if (v === "vault") renderVault();
+      if (v === "hof") renderHof();
     }
 
     function renderQuiz() {
@@ -941,6 +951,7 @@
       const card = document.getElementById("quizFlipCard");
       if (card) card.classList.remove("flipped");
       const c = ckData[currentIdx];
+      if (!c) { document.getElementById("quizCounter").textContent = "0 / 0"; return; }
       document.getElementById("quizCounter").textContent = `${currentIdx + 1} / ${ckData.length}`;
       document.getElementById("quizA").textContent = getNodeDisp(c.a);
       document.getElementById("quizB").textContent = getNodeDisp(c.b);
@@ -973,15 +984,16 @@
 
     function renderStory() {
       const c = ckData[currentIdx];
+      if (!c) return;
       document.getElementById("storyType").textContent = `분류·분야: ${c.synapse_type}`;
       document.getElementById("storyVerified").textContent = isVerified(c) ? "✓ 보상 확정" : "⏳ 검증 대기";
       document.getElementById("storyReward").textContent = `+${cardPoints(c)} pt`;
       document.getElementById("storyTriad").innerHTML = `
-        <span class="chip">${getNodeDisp(c.a)}<a class="wiki-link" href="${nodeRegistry[c.a].wiki}" target="_blank">[W]</a></span>
+        <span class="chip">${getNodeDisp(c.a)}<a class="wiki-link" href="${nodeRegistry[c.a]?.wiki || '#'}" target="_blank">[W]</a></span>
         <span>—</span>
-        <span class="chip bridge">★ ${getNodeDisp(c.m)}<a class="wiki-link" href="${nodeRegistry[c.m].wiki}" target="_blank">[W]</a></span>
+        <span class="chip bridge">★ ${getNodeDisp(c.m)}<a class="wiki-link" href="${nodeRegistry[c.m]?.wiki || '#'}" target="_blank">[W]</a></span>
         <span>—</span>
-        <span class="chip">${getNodeDisp(c.b)}<a class="wiki-link" href="${nodeRegistry[c.b].wiki}" target="_blank">[W]</a></span>
+        <span class="chip">${getNodeDisp(c.b)}<a class="wiki-link" href="${nodeRegistry[c.b]?.wiki || '#'}" target="_blank">[W]</a></span>
       `;
       const hookText = c.hook || `${getNodeDisp(c.a)}와 ${getNodeDisp(c.b)}를 잇는 ${getNodeDisp(c.m)}`;
       document.getElementById("storyHook").textContent = `⚡ ${hookText}`;
@@ -997,6 +1009,11 @@
       document.getElementById("commentList").innerHTML = c.comments.length
         ? c.comments.map(cm => `<div class="comment-item"><div class="comment-meta">${cm.author} · ${cm.date}</div><div>${cm.text}</div></div>`).join("")
         : `<div style="color:var(--muted); font-size:0.84rem;">첫 댓글을 남겨보세요.</div>`;
+
+      const editBtn = document.getElementById("storyEditBtn");
+      const delBtn = document.getElementById("storyDeleteBtn");
+      if (editBtn) editBtn.onclick = () => startEditCk(c.id);
+      if (delBtn) delBtn.onclick = () => deleteCk(c.id);
     }
 
     function voteCard(idx, type) {
@@ -1137,9 +1154,7 @@
 
     let pickedNodes = { A: null, M: null, B: null };
     function openAddModal() {
-      pickedNodes = { A: null, M: null, B: null };
-      ["A","M","B"].forEach(k => { document.getElementById(`in${k}`).value = ""; renderCandidates(k); });
-      document.getElementById("inHook").value = "";
+      cancelEditCk();
       updateCounters();
       document.getElementById("addModal").classList.add("open");
     }
@@ -1193,42 +1208,59 @@
       const b = pickedNodes.B || searchNodes(document.getElementById("inB").value)[0]?.id;
       const story = document.getElementById("inStory").value.trim();
       if (!a || !m || !b || !story) return alert("A, M, B 노드와 스토리를 입력하세요.");
+
       const hookInput = document.getElementById("inHook").value.trim();
+      const typeInput = document.getElementById("inType").value.trim() || "자유 연결";
+      const hintInput = document.getElementById("inHint").value.trim() || "직접 등록한 연결";
+      const hook = hookInput || `${getNodeDisp(a)}와 ${getNodeDisp(b)}를 잇는 ${getNodeDisp(m)}`;
 
       if (editingCkId) {
         const idx = ckData.findIndex(item => item.id === editingCkId);
         if (idx !== -1) {
           ckData[idx] = {
             ...ckData[idx],
+            a, m, b,
             hook,
-            a: nodeAId,
-            m: nodeMId,
-            b: nodeBId,
-            synapse_type: type,
-            hint,
-            story,
-            ref
+            synapse_type: typeInput,
+            hint: hintInput,
+            story
           };
+          currentIdx = idx;
         }
+        buildSingleMap();
+        buildGlobalMap();
         saveState();
         recalculateUsers();
         cancelEditCk();
+        closeModal("addModal");
+        switchView("story");
         toast("✅ CK가 수정되었습니다.");
         return;
       }
 
       ckData.push({
-        id: `ck_${String(ckData.length+1).padStart(3,"0")}`, created_at: new Date().toISOString().slice(0,10), author: currentUser?.nick || "나(탐험가)",
-        a, m, b, hook: hookInput || `${getNodeDisp(a)}와 ${getNodeDisp(b)}를 잇는 ${getNodeDisp(m)}`,
-        synapse_type: document.getElementById("inType").value.trim() || "자유 연결",
-        hint: document.getElementById("inHint").value.trim() || "직접 등록한 연결", story, ref: "사용자 등록",
-        reactions: { likes: 0, dislikes: 0, userVote: null }, comments: [], reward: { points: 30, ref_bonus: 0 }
+        id: `ck_${String(ckData.length + 1).padStart(3, "0")}`,
+        created_at: new Date().toISOString().slice(0, 10),
+        author: currentUser?.nick || "나(탐험가)",
+        a, m, b,
+        hook,
+        synapse_type: typeInput,
+        hint: hintInput,
+        story,
+        ref: "사용자 등록",
+        reactions: { likes: 0, dislikes: 0, userVote: null },
+        comments: [],
+        reward: { points: 30, ref_bonus: 0 }
       });
       currentIdx = ckData.length - 1;
       expandedSet = new Set([currentIdx]);
       buildSingleMap();
       buildGlobalMap();
-      recalculateUsers(); saveState(); closeModal("addModal"); switchView("story"); toast("⚡ 새 CK가 등록·지도에 동기화되었습니다!");
+      recalculateUsers();
+      saveState();
+      closeModal("addModal");
+      switchView("story");
+      toast("⚡ 새 CK가 등록·지도에 동기화되었습니다!");
     }
 
     const singleCanvas = document.getElementById("singleCanvas"), sCtx = singleCanvas.getContext("2d");
@@ -1240,7 +1272,7 @@
     function releasePins(nodes) { nodes.forEach(n => { n.pinned = false; }); toast("📌 노드 핀 고정을 해제했습니다."); }
     function resetSingleMap() { expandedSet = new Set([currentIdx]); buildSingleMap(); }
     function buildSingleMap() {
-      const idxs = Array.from(expandedSet), map = new Map(), edges = [];
+      const idxs = Array.from(expandedSet).filter(i => ckData[i]), map = new Map(), edges = [];
       idxs.forEach(idx => {
         const c = ckData[idx], col = lineColors[idx % lineColors.length];
         [c.a, c.m, c.b].forEach((id, k) => {
@@ -1306,6 +1338,7 @@
       const radius = 26;
       Array.from(expandedSet).forEach(idx => {
         const c = ckData[idx];
+        if (!c) return;
         const nA = sNodes.find(n=>n.id===c.a), nM = sNodes.find(n=>n.id===c.m), nB = sNodes.find(n=>n.id===c.b);
         const pts = [nA, nM, nB].filter(Boolean);
         if (pts.length < 2) return;
@@ -1440,31 +1473,33 @@
         idxs.map(i=>`<div style="margin-bottom:6px;"><button class="btn-secondary" onclick="currentIdx=${i};switchView('story');">${getNodeDisp(ckData[i].a)}—${getNodeDisp(ckData[i].m)}—${getNodeDisp(ckData[i].b)} →</button></div>`).join("");
     });
 
-
     // 삭제
     function deleteCk(id) {
       const ck = ckData.find(item => item.id === id);
       if (!ck) return;
 
-      if (!confirm(`정말 '${ck.hook}' CK를 삭제할까요?\n(연결된 노드는 안전을 위해 유지됩니다.)`)) {
+      if (!confirm(`정말 '${ck.hook || ck.id}' CK를 삭제할까요?\n(연결된 노드는 안전을 위해 유지됩니다.)`)) {
         return;
       }
 
       ckData = ckData.filter(item => item.id !== id);
-      if (editingCkId === id) cancelEditCk();
+      vaultIds.delete(id);
+      document.getElementById("vaultCount").textContent = vaultIds.size;
 
+      if (editingCkId === id) cancelEditCk();
+      if (currentIdx >= ckData.length) currentIdx = Math.max(0, ckData.length - 1);
+
+      expandedSet = new Set(ckData.length ? [currentIdx] : []);
+      buildSingleMap();
+      buildGlobalMap();
       saveState();
       recalculateUsers();
-      // 현재 열려있는 목록/상세 화면 재렌더링
-      if (typeof renderList === "function") renderList();
-      if (typeof renderIntro === "function") renderIntro();
+      refreshActive();
+      renderIntro();
       toast(`🗑️ '${id}' 삭제 완료 (변경 사항 저장은 'JSON 저장' 클릭)`);
     }
 
-
-    // Boot
-
-async function loadExternalData() {
+    async function loadExternalData() {
       try {
         const res = await fetch("./data.json", { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -1496,7 +1531,7 @@ async function loadExternalData() {
       recalculateUsers();
       renderIntro();
       switchView("quiz");
-    })();    
+    })();
   </script>
 </body>
 </html>
